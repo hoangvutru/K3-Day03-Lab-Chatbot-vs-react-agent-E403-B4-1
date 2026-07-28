@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "goals": {
+    "goal-fcd6fb2cd4c2": {
+      "goal": "Tôi học ngành Kinh tế và muốn trở thành Data Analyst",
+      "status": "completed",
+      "plan_source": "deterministic_fallback",
+      "plan": [
+        {
+          "task_id": "task-1",
+          "objective": "Nền tảng bảng tính và dữ liệu",
+          "query": "Excel Data Analysis",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0309",
+            "CRS-0780"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-2",
+          "objective": "Truy vấn dữ liệu",
+          "query": "SQL Data Analysis",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0853",
+            "CRS-0226"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-3",
+          "objective": "Phân tích và trực quan hóa",
+          "query": "Data Analytics Visualization",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0314",
+            "CRS-0218"
+          ],
+          "error": ""
+        }
+      ],
+      "observations": [
+        {
+          "task_id": "task-1",
+          "courses": [
+            {
+              "course_id": "CRS-0309",
+              "title": "Excel Basics for Data Analysis",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.7,
+              "reviews": 3600,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/excel-basics-data-analysis-ibm",
+              "enrolled": 57089,
+              "skills": [
+                "Data Science",
+                "Spreadsheet",
+                "Microsoft Excel",
+                "Data Analysis",
+                "Pivot Table"
+              ],
+              "summary": "In this specialization, you'll learn a variety of Excel tools, techniques, and functions, which you'll apply to real-world, \"open-ended\" projects.",
+              "description": "This Specialization is for learners wishing to learn Microsoft Excel from beginner level to expert level.  The first two courses will teach learners the basics of Excel through the use of dozens of educational screencasts and a series of quizzes and in-application assignments.  Finally, in Part 3 (Projects), learners will complete several \"real wor",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0780",
+              "title": "Preparing  Data for Analysis with Microsoft Excel",
+              "organization": "Microsoft",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.7,
+              "reviews": 554,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/preparing-data-for-analysis-with-microsoft-excel",
+              "enrolled": 41610,
+              "skills": [
+                "Microsoft Excel",
+                "formulas and functions",
+                "Data Analysis",
+                "power bi",
+                "Preparing Data"
+              ],
+              "summary": "",
+              "description": "This course forms part of the Microsoft Power BI Analyst Professional Certificate. This Professional Certificate consists of a series of courses that offers a good starting point for a career in data analysis using Microsoft Power BI.\nNo prior skills are needed to be successful in this course.\n\nIn this course, you’ll learn how to make use of Excel ",
+              "match_score": 95.7
+            }
+          ],
+          "recorded_at": "2026-07-28T04:35:14.691315+00:00"
+        },
+        {
+          "task_id": "task-2",
+          "courses": [
+            {
+              "course_id": "CRS-0853",
+              "title": "SQL for Data Science",
+              "organization": "University of California, Davis",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.6,
+              "reviews": 15600,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/sql-for-data-science",
+              "enrolled": 562911,
+              "skills": [
+                "Data Science",
+                "Data Analysis",
+                "Sqlite",
+                "SQL"
+              ],
+              "summary": "Identify a subset of data needed from a column or set of columns and write a SQL query to limit to those results. Use SQL commands to filter, sort, and summarize data. Create an analysis table from multiple queries using the UNION operator. Manipulate strings, dates, & numeric data using functions to integrate data from different sources into fields with the correct format for analysis.",
+              "description": "As data collection has increased exponentially, so has the need for people skilled at using and interacting with data; to be able to think critically, and provide insights to make better decisions and optimize their businesses. This is a data scientist, “part mathematician, part computer scientist, and part trend spotter” (SAS Institute, Inc.). Acc",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0226",
+              "title": "Data Science Fundamentals with Python and SQL",
+              "organization": "IBM",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.5,
+              "reviews": 2900,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/specializations/data-science-fundamentals-python-sql",
+              "enrolled": 58550,
+              "skills": [
+                "Probability And Statistics",
+                "Regression Analysis",
+                "Data Visualization (DataViz)",
+                "Statistical Hypothesis Testing",
+                "Basic Descriptive Statistics",
+                "Data Science",
+                "Python Programming",
+                "Data Analysis"
+              ],
+              "summary": "",
+              "description": "The Data Mining Specialization teaches data mining techniques for both structured data which conform to a clearly defined schema, and unstructured data which exist in the form of natural language text. Specific course topics include pattern discovery, clustering, text retrieval, text mining and analytics, and data visualization. The Capstone projec",
+              "match_score": 96.5
+            }
+          ],
+          "recorded_at": "2026-07-28T04:35:14.719089+00:00"
+        },
+        {
+          "task_id": "task-3",
+          "courses": [
+            {
+              "course_id": "CRS-0314",
+              "title": "Excel Skills for Data Analytics and Visualization",
+              "organization": "Macquarie University",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.8,
+              "reviews": 3500,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/specializations/excel-data-analytics-visualization",
+              "enrolled": 145303,
+              "skills": [
+                "Data Analysis",
+                "Microsoft Excel",
+                "Data Visualization (DataViz)"
+              ],
+              "summary": "Use Excel tools and functions to clean and prepare data for analysis. Use Named Ranges and Tables to automate your analysis. Understand the different types of data in Excel and use appropriate functions to work with them. Use logical and lookup functions to transform, link and categorise data.",
+              "description": "As data becomes the modern currency, so the ability to analyse the data quickly and accurately has become of paramount importance. Excel with its extraordinarily broad range of features and capabilities is one of the most widely used programs for doing this. In the first course of our Excel Skills for Data Analysis and Visualization Specialization,",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0218",
+              "title": "Data Analytics in the Public Sector with R",
+              "organization": "University of Michigan",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.7,
+              "reviews": 17300,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/specializations/data-analytics-in-the-public-sector-with-r",
+              "enrolled": 377468,
+              "skills": [
+                "Data Analysis",
+                "Ggplot2",
+                "Data Visualization (DataViz)",
+                "Rstudio",
+                "Public Policy"
+              ],
+              "summary": "Develop Python code for cleaning and preparing data for analysis - including handling missing values, formatting, normalizing, and binning data Perform exploratory data analysis and apply analytical techniques to real-word datasets using libraries such as Pandas, Numpy and Scipy Manipulate data using dataframes, summarize data, understand data distribution, perform correlation and create data pipelines Build and evaluate regression models using machine learning scikit-learn library and use them for prediction and decision making",
+              "description": "Analyzing data with Python is an essential skill for Data Scientists and Data Analysts. This course will take you from the basics of data analysis with Python to building and evaluating data models.  \nTopics covered include:  \n- collecting and importing data \n- cleaning, preparing & formatting data \n- data frame manipulation \n- summarizing data \n- ",
+              "match_score": 77.1
+            }
+          ],
+          "recorded_at": "2026-07-28T04:35:14.734209+00:00"
+        }
+      ],
+      "evaluations": [
+        {
+          "complete": true,
+          "unique_courses": 6,
+          "difficulty_levels": [
+            "Beginner",
+            "Intermediate"
+          ],
+          "pending_tasks": 0,
+          "failed_tasks": 0,
+          "reason": "Đủ bằng chứng để tạo lộ trình."
+        }
+      ],
+      "replans": 0,
+      "created_at": "2026-07-28T04:35:14.370900+00:00",
+      "updated_at": "2026-07-28T04:35:14.737217+00:00"
+    }
+  }
+}

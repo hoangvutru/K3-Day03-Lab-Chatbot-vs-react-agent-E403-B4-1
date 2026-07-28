@@ -5,3 +5,10 @@ __pycache__/
 .venv/
 env/
 venv/
+data/autonomous_memory.json
+ui/phase4/node_modules/
+ui/phase4/dist/
+artifacts/
+logs/*.pid
+logs/*memory*.json
+logs/*server*.log

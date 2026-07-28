@@ -1,297 +1,383 @@
-"""Các tool deterministic cho Trợ lý tư vấn khóa học sinh viên.
+"""Công cụ tra cứu cho Trợ lý tư vấn khóa học Coursera.
 
-Module này chỉ dùng dữ liệu mẫu cục bộ, không gọi LLM, API hay cơ sở dữ liệu.
-Vì vậy cùng một input luôn tạo ra cùng một output và có thể test độc lập trước
-khi tích hợp vào Agent.
+Các tool chỉ đọc dữ liệu CSV cục bộ. Kết quả luôn là JSON để ReAct Agent có
+thể dùng Observation một cách ổn định, kể cả khi không có API key của LLM.
 """
 
 from __future__ import annotations
 
+import ast
+import csv
+import json
+import math
+import os
+import re
 import unicodedata
+from collections import Counter
+from pathlib import Path
 from typing import Any
 
 
-# Catalog mẫu do nhóm kiểm soát. Khi có dữ liệu chính thức, chỉ cần thay lớp dữ
-# liệu này; contract của các tool bên dưới không cần thay đổi.
-COURSE_CATALOG: dict[str, dict[str, Any]] = {
-    "CS101": {
-        "name": "Nhập môn lập trình Python",
-        "department": "Công nghệ thông tin",
-        "credits": 3,
-        "level": "Cơ bản",
-        "prerequisites": [],
-        "topics": ["python", "lập trình", "thuật toán"],
-    },
-    "CS201": {
-        "name": "Cấu trúc dữ liệu và giải thuật",
-        "department": "Công nghệ thông tin",
-        "credits": 4,
-        "level": "Trung cấp",
-        "prerequisites": ["CS101"],
-        "topics": ["lập trình", "cấu trúc dữ liệu", "giải thuật"],
-    },
-    "DS201": {
-        "name": "Phân tích dữ liệu với Python",
-        "department": "Khoa học dữ liệu",
-        "credits": 3,
-        "level": "Trung cấp",
-        "prerequisites": ["CS101", "MATH101"],
-        "topics": ["python", "dữ liệu", "thống kê"],
-    },
-    "MATH101": {
-        "name": "Toán cao cấp cho kỹ thuật",
-        "department": "Toán ứng dụng",
-        "credits": 3,
-        "level": "Cơ bản",
-        "prerequisites": [],
-        "topics": ["toán", "đại số", "giải tích"],
-    },
-    "UX101": {
-        "name": "Nhập môn thiết kế trải nghiệm người dùng",
-        "department": "Thiết kế",
-        "credits": 2,
-        "level": "Cơ bản",
-        "prerequisites": [],
-        "topics": ["ux", "thiết kế", "nghiên cứu người dùng"],
-    },
+ROOT_DIR = Path(__file__).resolve().parents[1]
+DEFAULT_DATASET = ROOT_DIR / "data" / "coursera-course-dataset" / "coursera_courses.csv"
+
+STOP_WORDS = {
+    "a", "an", "and", "are", "bat", "biet", "ca", "cho", "con", "course", "cua",
+    "các", "cac", "dau", "deo", "em",
+    "for", "gi", "gì", "hoc", "học", "i", "in", "is", "khoa", "khóa", "la",
+    "là", "muon", "muốn", "of", "phu", "phù", "the", "thi", "thì", "to", "toi",
+    "suc", "tao", "tôi", "va", "và", "vat", "voi", "với",
+}
+
+VI_EN_PHRASES = {
+    "khoa hoc": "course",
+    "tri tue nhan tao": "artificial intelligence",
+    "khoa hoc du lieu": "data science",
+    "phan tich du lieu": "data analysis analytics",
+    "lap trinh": "programming",
+    "an ninh mang": "cybersecurity security",
+    "kinh doanh": "business",
+    "tiep thi": "marketing",
+    "tai chinh": "finance",
+    "thiet ke": "design",
+    "quan ly du an": "project management",
+    "nguoi moi": "beginner",
+    "co ban": "beginner fundamentals",
+    "trung cap": "intermediate",
+    "nang cao": "advanced",
 }
 
 
-def _normalize_text(value: str) -> str:
-    """Chuẩn hóa chuỗi để tìm kiếm không phân biệt hoa/thường và dấu."""
-    decomposed = unicodedata.normalize("NFD", value.strip().casefold())
-    return "".join(char for char in decomposed if unicodedata.category(char) != "Mn")
+def _plain_text(value: Any) -> str:
+    text = unicodedata.normalize("NFD", str(value or "").lower())
+    text = "".join(char for char in text if unicodedata.category(char) != "Mn")
+    text = text.replace("đ", "d")
+    return re.sub(r"[^a-z0-9+#.]+", " ", text).strip()
 
 
-def _validate_non_empty_string(value: object, field_name: str) -> str | None:
-    """Trả về thông báo lỗi nếu value không phải chuỗi có nội dung."""
-    if not isinstance(value, str) or not value.strip():
-        return f"LỖI: '{field_name}' phải là chuỗi không rỗng."
-    return None
+def _expand_vietnamese(text: str) -> str:
+    normalized = _plain_text(text)
+    for source, target in VI_EN_PHRASES.items():
+        normalized = normalized.replace(source, f"{source} {target}")
+    return normalized
 
 
-def search_courses(keyword: str, department: str = "") -> str:
-    """Tìm các khóa học trong catalog theo từ khóa và khoa.
+def _tokens(text: str) -> list[str]:
+    return [
+        token
+        for token in _expand_vietnamese(text).split()
+        if len(token) > 1 and token not in STOP_WORDS
+    ]
 
-    Contract:
-        Name: ``search_courses`` (tên duy nhất trong ``AVAILABLE_TOOLS``).
-        Purpose: Dùng khi sinh viên muốn tìm môn theo tên, mã môn, chủ đề hoặc
-            khoa; không dùng để kiểm tra điều kiện tiên quyết hay đăng ký môn.
-        Input schema: ``keyword`` (str, required, không rỗng) và ``department``
-            (str, optional, mặc định "" nghĩa là mọi khoa).
-        Output schema: Chuỗi gồm số kết quả và mỗi dòng có ``mã | tên | khoa |
-            số tín chỉ | trình độ``, sắp xếp tăng dần theo mã môn.
-        Error semantics: Input sai hoặc không có kết quả trả chuỗi bắt đầu bằng
-            ``LỖI:``; hàm không ném lỗi nghiệp vụ.
-        Side effect: Read-only; không thay đổi catalog hay trạng thái đăng ký.
-        Example: ``search_courses("python")`` trả về CS101 và DS201.
-        Safety: Kiểm tra type/chuỗi rỗng và chặn exception ngoài dự kiến để
-            không làm dừng Agent.
-    """
+
+def _parse_list(value: str) -> list[str]:
+    if not value or value == "[]":
+        return []
     try:
-        error = _validate_non_empty_string(keyword, "keyword")
-        if error:
-            return error
-        if not isinstance(department, str):
-            return "LỖI: 'department' phải là chuỗi."
+        parsed = ast.literal_eval(value)
+        if isinstance(parsed, list):
+            return [str(item).strip() for item in parsed if str(item).strip()]
+    except (SyntaxError, ValueError):
+        pass
+    return [item.strip() for item in value.split(",") if item.strip()]
 
-        normalized_keyword = _normalize_text(keyword)
-        normalized_department = _normalize_text(department)
-        matches: list[tuple[str, dict[str, Any]]] = []
 
-        for code, course in sorted(COURSE_CATALOG.items()):
-            searchable_text = " ".join(
-                [code, course["name"], course["department"], *course["topics"]]
+def _number(value: str, default: float = 0.0) -> float:
+    try:
+        normalized = str(value).replace(",", "").strip().lower()
+        multiplier = 1.0
+        if normalized.endswith("k"):
+            normalized, multiplier = normalized[:-1], 1_000.0
+        elif normalized.endswith("m"):
+            normalized, multiplier = normalized[:-1], 1_000_000.0
+        return float(normalized) * multiplier
+    except (TypeError, ValueError):
+        return default
+
+
+class CourseCatalog:
+    """Nạp và tìm kiếm catalog bằng BM25 rút gọn, không cần thư viện ngoài."""
+
+    def __init__(self, csv_path: str | Path | None = None):
+        configured_path = os.getenv("COURSE_DATASET_PATH")
+        self.csv_path = Path(csv_path or configured_path or DEFAULT_DATASET)
+        self.courses: list[dict[str, Any]] = []
+        self.document_frequency: Counter[str] = Counter()
+        self._load()
+
+    def _load(self) -> None:
+        if not self.csv_path.exists():
+            raise FileNotFoundError(
+                f"Không tìm thấy dataset tại '{self.csv_path}'. "
+                "Hãy tải coursera_courses.csv hoặc cấu hình COURSE_DATASET_PATH."
             )
-            keyword_matches = normalized_keyword in _normalize_text(searchable_text)
-            department_matches = (
-                not normalized_department
-                or normalized_department in _normalize_text(course["department"])
-            )
-            if keyword_matches and department_matches:
-                matches.append((code, course))
 
-        if not matches:
-            suffix = f" thuộc khoa '{department.strip()}'" if department.strip() else ""
-            return f"LỖI: Không tìm thấy khóa học phù hợp với '{keyword.strip()}'{suffix}."
+        with self.csv_path.open("r", encoding="utf-8-sig", newline="") as source:
+            for index, row in enumerate(csv.DictReader(source), start=1):
+                skills = _parse_list(row.get("course_skills", ""))
+                summary = " ".join(_parse_list(row.get("course_summary", "")))
+                course = {
+                    "course_id": f"CRS-{index:04d}",
+                    "title": row.get("course_title", "").strip(),
+                    "organization": row.get("course_organization", "").strip(),
+                    "certificate_type": row.get("course_certificate_type", "").strip(),
+                    "duration": row.get("course_time", "").strip(),
+                    "rating": _number(row.get("course_rating", "")),
+                    "reviews": int(_number(row.get("course_reviews_num", ""))),
+                    "difficulty": row.get("course_difficulty", "").strip(),
+                    "url": row.get("course_url", "").strip(),
+                    "enrolled": int(_number(row.get("course_students_enrolled", ""))),
+                    "skills": skills,
+                    "summary": summary,
+                    "description": row.get("course_description", "").strip(),
+                }
+                course["_title_tokens"] = Counter(_tokens(course["title"]))
+                course["_skill_tokens"] = Counter(_tokens(" ".join(skills)))
+                course["_body_tokens"] = Counter(
+                    _tokens(f"{summary} {course['organization']}")
+                )
+                all_tokens = (
+                    set(course["_title_tokens"])
+                    | set(course["_skill_tokens"])
+                    | set(course["_body_tokens"])
+                )
+                self.document_frequency.update(all_tokens)
+                self.courses.append(course)
 
-        rows = [f"Tìm thấy {len(matches)} khóa học:"]
-        rows.extend(
-            f"- {code} | {course['name']} | {course['department']} | "
-            f"{course['credits']} tín chỉ | {course['level']}"
-            for code, course in matches
+    def _idf(self, token: str) -> float:
+        total = len(self.courses)
+        frequency = self.document_frequency.get(token, 0)
+        return math.log(1 + (total - frequency + 0.5) / (frequency + 0.5))
+
+    @staticmethod
+    def _public(course: dict[str, Any], score: float | None = None) -> dict[str, Any]:
+        result = {key: value for key, value in course.items() if not key.startswith("_")}
+        result["skills"] = result["skills"][:8]
+        result["description"] = result["description"][:350]
+        if score is not None:
+            result["match_score"] = round(min(100.0, score), 1)
+        return result
+
+    def search(
+        self,
+        query: str,
+        difficulty: str = "",
+        organization: str = "",
+        min_rating: float = 0.0,
+        duration: str = "",
+        certificate_type: str = "",
+        sort_by: str = "relevance",
+        max_results: int = 5,
+    ) -> list[dict[str, Any]]:
+        query_tokens = Counter(_tokens(query))
+        wanted_difficulty = _plain_text(difficulty)
+        wanted_org = _plain_text(organization)
+        wanted_duration = _plain_text(duration)
+        wanted_certificate = _plain_text(certificate_type)
+        ranked: list[tuple[float, dict[str, Any]]] = []
+
+        for course in self.courses:
+            if wanted_difficulty and wanted_difficulty not in _plain_text(course["difficulty"]):
+                continue
+            if wanted_org and wanted_org not in _plain_text(course["organization"]):
+                continue
+            if min_rating and course["rating"] < float(min_rating):
+                continue
+            if wanted_duration and wanted_duration not in _plain_text(course["duration"]):
+                continue
+            if (
+                wanted_certificate
+                and wanted_certificate not in _plain_text(course["certificate_type"])
+            ):
+                continue
+
+            relevance = 0.0
+            matched = 0
+            strong_matched = 0
+            for token, query_count in query_tokens.items():
+                title_count = course["_title_tokens"].get(token, 0)
+                skill_count = course["_skill_tokens"].get(token, 0)
+                body_count = course["_body_tokens"].get(token, 0)
+                if title_count or skill_count or body_count:
+                    matched += 1
+                    if title_count or skill_count:
+                        strong_matched += 1
+                    field_weight = min(2, title_count) * 4.5
+                    field_weight += min(2, skill_count) * 3.5
+                    field_weight += min(2, body_count) * 0.8
+                    relevance += self._idf(token) * field_weight * min(2, query_count)
+
+            coverage = 1.0
+            if query_tokens:
+                if matched == 0 or strong_matched == 0:
+                    continue
+                coverage = matched / len(query_tokens)
+                if len(query_tokens) >= 4 and coverage < 0.25:
+                    continue
+            quality = (course["rating"] / 5.0) * 4.0
+            popularity = min(3.0, math.log10(course["enrolled"] + 1) * 0.6)
+            raw_score = relevance * (0.65 + coverage) + quality + popularity
+            if query_tokens and _plain_text(query) == _plain_text(course["title"]):
+                raw_score += 10_000.0
+            ranked.append((raw_score, course))
+
+        sort_keys = {
+            "rating": lambda item: (
+                item[1]["rating"],
+                item[1]["reviews"],
+                item[1]["enrolled"],
+            ),
+            "reviews": lambda item: (
+                item[1]["reviews"],
+                item[1]["rating"],
+                item[1]["enrolled"],
+            ),
+            "enrolled": lambda item: (
+                item[1]["enrolled"],
+                item[1]["rating"],
+                item[1]["reviews"],
+            ),
+            "relevance": lambda item: (
+                item[0],
+                item[1]["rating"],
+                item[1]["enrolled"],
+            ),
+        }
+        ranked.sort(key=sort_keys.get(sort_by, sort_keys["relevance"]), reverse=True)
+        if not ranked:
+            return []
+
+        best_score = ranked[0][0]
+        return [
+            self._public(course, 100 * score / best_score)
+            for score, course in ranked[: max(1, min(int(max_results), 10))]
+        ]
+
+    def find_by_title(self, title: str) -> dict[str, Any] | None:
+        wanted = _plain_text(title)
+        if not wanted:
+            return None
+        exact = next(
+            (course for course in self.courses if _plain_text(course["title"]) == wanted),
+            None,
         )
-        return "\n".join(rows)
-    except Exception:
-        return "LỖI: Không thể tìm khóa học do dữ liệu đầu vào hoặc catalog không hợp lệ."
+        if exact:
+            return self._public(exact)
+        matches = self.search(title, max_results=1)
+        return matches[0] if matches else None
 
 
-def get_course_details(course_code: str) -> str:
-    """Tra cứu thông tin chi tiết của một khóa học theo mã môn.
+_CATALOG: CourseCatalog | None = None
 
-    Contract:
-        Name: ``get_course_details``.
-        Purpose: Dùng khi đã biết mã môn và cần xem tên, khoa, tín chỉ, trình
-            độ, chủ đề và môn tiên quyết; không dùng để tìm theo từ khóa.
-        Input schema: ``course_code`` (str, required, ví dụ ``"CS101"``).
-        Output schema: Một chuỗi có các field ``Mã``, ``Tên``, ``Khoa``,
-            ``Tín chỉ``, ``Trình độ``, ``Tiên quyết`` và ``Chủ đề``.
-        Error semantics: Mã rỗng, sai type hoặc không tồn tại trả chuỗi bắt đầu
-            bằng ``LỖI:`` và không làm crash chương trình.
-        Side effect: Read-only.
-        Example: ``get_course_details("cs101")`` trả chi tiết môn CS101.
-        Safety: Chuẩn hóa mã, kiểm tra input và chặn exception ngoài dự kiến.
-    """
+
+def get_catalog() -> CourseCatalog:
+    global _CATALOG
+    if _CATALOG is None:
+        _CATALOG = CourseCatalog()
+    return _CATALOG
+
+
+def _json_result(payload: dict[str, Any]) -> str:
+    return json.dumps(payload, ensure_ascii=False, indent=2)
+
+
+def search_courses(
+    query: str = "",
+    difficulty: str = "",
+    organization: str = "",
+    min_rating: float = 0.0,
+    duration: str = "",
+    certificate_type: str = "",
+    sort_by: str = "relevance",
+    max_results: int = 5,
+) -> str:
+    """Tìm và xếp hạng khóa học theo mục tiêu/kỹ năng của sinh viên."""
     try:
-        error = _validate_non_empty_string(course_code, "course_code")
-        if error:
-            return error
-
-        normalized_code = course_code.strip().upper()
-        course = COURSE_CATALOG.get(normalized_code)
-        if course is None:
-            return f"LỖI: Không tìm thấy khóa học có mã '{course_code.strip()}'."
-
-        prerequisites = ", ".join(course["prerequisites"]) or "Không có"
-        topics = ", ".join(course["topics"])
-        return (
-            f"Mã: {normalized_code}\n"
-            f"Tên: {course['name']}\n"
-            f"Khoa: {course['department']}\n"
-            f"Tín chỉ: {course['credits']}\n"
-            f"Trình độ: {course['level']}\n"
-            f"Tiên quyết: {prerequisites}\n"
-            f"Chủ đề: {topics}"
+        courses = get_catalog().search(
+            query=query,
+            difficulty=difficulty,
+            organization=organization,
+            min_rating=min_rating,
+            duration=duration,
+            certificate_type=certificate_type,
+            sort_by=sort_by,
+            max_results=max_results,
         )
-    except Exception:
-        return "LỖI: Không thể đọc thông tin khóa học do input hoặc catalog không hợp lệ."
-
-
-def check_course_eligibility(course_code: str, completed_courses: list[str]) -> str:
-    """Kiểm tra sinh viên đã đủ môn tiên quyết để học một khóa hay chưa.
-
-    Contract:
-        Name: ``check_course_eligibility``.
-        Purpose: Dùng trước khi tư vấn đăng ký một môn cụ thể; không dùng để
-            thực hiện đăng ký hoặc kiểm tra xung đột lịch học.
-        Input schema: ``course_code`` (str, required) và ``completed_courses``
-            (list[str], required; có thể là list rỗng).
-        Output schema: Chuỗi bắt đầu bằng ``ĐỦ ĐIỀU KIỆN:`` hoặc
-            ``CHƯA ĐỦ ĐIỀU KIỆN:``, kèm mã môn và các môn còn thiếu.
-        Error semantics: Mã không tồn tại hoặc list sai schema trả chuỗi bắt
-            đầu bằng ``LỖI:``; đây là dữ liệu để Agent xử lý, không phải exception.
-        Side effect: Read-only; không đăng ký môn và không lưu hồ sơ sinh viên.
-        Example: ``check_course_eligibility("CS201", ["CS101"])`` trả kết quả
-            đủ điều kiện; list rỗng trả còn thiếu CS101.
-        Safety: Kiểm tra từng phần tử trong list, chuẩn hóa mã và chặn exception
-            ngoài dự kiến để không làm dừng Agent.
-    """
-    try:
-        error = _validate_non_empty_string(course_code, "course_code")
-        if error:
-            return error
-        if not isinstance(completed_courses, list):
-            return "LỖI: 'completed_courses' phải là list các mã môn dạng chuỗi."
-        if any(not isinstance(code, str) or not code.strip() for code in completed_courses):
-            return "LỖI: Mỗi phần tử trong 'completed_courses' phải là chuỗi không rỗng."
-
-        normalized_code = course_code.strip().upper()
-        course = COURSE_CATALOG.get(normalized_code)
-        if course is None:
-            return f"LỖI: Không tìm thấy khóa học có mã '{course_code.strip()}'."
-
-        completed = {code.strip().upper() for code in completed_courses}
-        missing = [code for code in course["prerequisites"] if code not in completed]
-        if missing:
-            return (
-                f"CHƯA ĐỦ ĐIỀU KIỆN: Môn {normalized_code} còn thiếu môn tiên quyết: "
-                f"{', '.join(missing)}."
-            )
-        return f"ĐỦ ĐIỀU KIỆN: Sinh viên có thể học môn {normalized_code}."
-    except Exception:
-        return "LỖI: Không thể kiểm tra điều kiện học do input hoặc catalog không hợp lệ."
-
-
-# JSON Schema tối giản để Role 4 có thể đưa thẳng cho Agent/LLM khi tích hợp.
-TOOL_SCHEMAS: dict[str, dict[str, Any]] = {
-    "search_courses": {
-        "name": "search_courses",
-        "description": "Tìm khóa học theo từ khóa và tùy chọn lọc theo khoa.",
-        "input_schema": {
-            "type": "object",
-            "properties": {
-                "keyword": {"type": "string", "minLength": 1},
-                "department": {"type": "string", "default": ""},
+        return _json_result({
+            "ok": True,
+            "query": query,
+            "filters": {
+                "difficulty": difficulty,
+                "organization": organization,
+                "min_rating": min_rating,
+                "duration": duration,
+                "certificate_type": certificate_type,
+                "sort_by": sort_by,
             },
-            "required": ["keyword"],
-            "additionalProperties": False,
-        },
+            "count": len(courses),
+            "courses": courses,
+        })
+    except Exception as exc:
+        return _json_result({"ok": False, "error": str(exc), "courses": []})
+
+
+def get_course_details(title: str) -> str:
+    """Lấy thông tin chi tiết của khóa học gần đúng theo tiêu đề."""
+    try:
+        course = get_catalog().find_by_title(title)
+        if not course:
+            return _json_result({"ok": False, "error": f"Không tìm thấy khóa học '{title}'."})
+        return _json_result({"ok": True, "course": course})
+    except Exception as exc:
+        return _json_result({"ok": False, "error": str(exc)})
+
+
+def compare_courses(course_a: str, course_b: str) -> str:
+    """So sánh hai khóa học dựa hoàn toàn trên dữ liệu CSV."""
+    try:
+        first = get_catalog().find_by_title(course_a)
+        second = get_catalog().find_by_title(course_b)
+        missing = [
+            name
+            for name, course in ((course_a, first), (course_b, second))
+            if course is None
+        ]
+        if missing:
+            return _json_result({
+                "ok": False,
+                "error": f"Không tìm thấy: {', '.join(missing)}.",
+            })
+        return _json_result({"ok": True, "course_a": first, "course_b": second})
+    except Exception as exc:
+        return _json_result({"ok": False, "error": str(exc)})
+
+
+TOOL_SCHEMAS = {
+    "search_courses": {
+        "description": "Tìm Top-N khóa học theo mục tiêu, kỹ năng và bộ lọc.",
+        "parameters": [
+            "query",
+            "difficulty",
+            "organization",
+            "min_rating",
+            "duration",
+            "certificate_type",
+            "sort_by",
+            "max_results",
+        ],
     },
     "get_course_details": {
-        "name": "get_course_details",
-        "description": "Lấy chi tiết một khóa học từ mã môn.",
-        "input_schema": {
-            "type": "object",
-            "properties": {"course_code": {"type": "string", "minLength": 1}},
-            "required": ["course_code"],
-            "additionalProperties": False,
-        },
+        "description": "Tra cứu thông tin một khóa học theo tên.",
+        "parameters": ["title"],
     },
-    "check_course_eligibility": {
-        "name": "check_course_eligibility",
-        "description": "Kiểm tra các môn tiên quyết sinh viên đã hoàn thành.",
-        "input_schema": {
-            "type": "object",
-            "properties": {
-                "course_code": {"type": "string", "minLength": 1},
-                "completed_courses": {
-                    "type": "array",
-                    "items": {"type": "string", "minLength": 1},
-                },
-            },
-            "required": ["course_code", "completed_courses"],
-            "additionalProperties": False,
-        },
+    "compare_courses": {
+        "description": "So sánh hai khóa học theo dữ liệu thật.",
+        "parameters": ["course_a", "course_b"],
     },
 }
 
-
-# Chỉ các tool đúng chủ đề tư vấn khóa học được Agent sử dụng.
 AVAILABLE_TOOLS = {
     "search_courses": search_courses,
     "get_course_details": get_course_details,
-    "check_course_eligibility": check_course_eligibility,
+    "compare_courses": compare_courses,
 }
-
-
-# Hai tool cũ được giữ để test baseline của nhánh khác vẫn patch được. Chúng
-# không nằm trong AVAILABLE_TOOLS nên Agent tư vấn khóa học sẽ không gọi chúng.
-def get_weather(location: str) -> str:
-    """Tool mẫu cũ, chỉ giữ tương thích; input sai trả ``LỖI:`` an toàn."""
-    if not isinstance(location, str) or not location.strip():
-        return "LỖI: 'location' phải là chuỗi không rỗng."
-    locations = {
-        "ha noi": "Thời tiết Hà Nội: 28°C, Nắng nhẹ, Độ ẩm 65%.",
-        "tp.hcm": "Thời tiết TP.HCM: 33°C, Nắng nóng, Có mây.",
-        "da nang": "Thời tiết Đà Nẵng: 30°C, Gió nhẹ, Mát mẻ.",
-    }
-    normalized_location = _normalize_text(location)
-    for key, result in locations.items():
-        if key in normalized_location:
-            return result
-    return f"LỖI: Không tìm thấy dữ liệu thời tiết cho địa điểm '{location.strip()}'."
-
-
-def search_flights(origin: str, destination: str) -> str:
-    """Tool mẫu cũ, chỉ giữ tương thích; input sai trả ``LỖI:`` an toàn."""
-    origin_error = _validate_non_empty_string(origin, "origin")
-    if origin_error:
-        return origin_error
-    destination_error = _validate_non_empty_string(destination, "destination")
-    if destination_error:
-        return destination_error
-    return (
-        f"Chuyến bay từ {origin.strip()} -> {destination.strip()} ngày mai:\n"
-        "1. VN123 (08:00) - Giá: 1,500,000 VNĐ (Còn vé)\n"
-        "2. VJ456 (14:30) - Giá: 1,200,000 VNĐ (Còn vé)"
-    )

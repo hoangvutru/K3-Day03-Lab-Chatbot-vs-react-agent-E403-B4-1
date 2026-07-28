@@ -6,13 +6,14 @@
 
 ## 👥 1. BẢNG PHÂN VAI & FILE ĐẢM NHẬN
 
-| Vai trò (Role)                          | File đảm nhận            | Nhiệm vụ chính                                                                          | Người đảm nhận     |
-| :-------------------------------------- | :----------------------- | :-------------------------------------------------------------------------------------- | :----------------- |
-| **Role 1: Product Architect**           | `config/test_cases.json` | Định hướng bài toán & soạn bộ câu test case                                             | `________________` |
-| **Role 2: Tool Engineer**               | `src/tools.py`           | Định nghĩa các công cụ (Tools) cho Agent                                                | `________________` |
-| **Role 3: Prompt Engineer**             | `src/prompts.py`         | Viết ReAct System Prompt & phanh Guardrails                                             | `________________` |
-| **Role 4: Core Developer / Integrator** | `src/app.py`             | **Đầu mối kéo code/file của nhóm (`git pull`), Vibe Code lắp ráp thành App hoàn chỉnh** | `________________` |
-| **Role 5: Observability**               | `docs/trace_eval.md`     | Lập bảng Scoring Matrix & Soi nhật ký Trace Log                                         | `________________` |
+| Vai trò (Role)                          | File đảm nhận            | Nhiệm vụ chính                                                                          | Người đảm nhận                    |
+| :-------------------------------------- | :----------------------- | :-------------------------------------------------------------------------------------- | :-------------------------------- |
+| **Role 1: Product Architect**           | `config/test_cases.json` | Định hướng bài toán & soạn bộ câu test case                                             | `Hà Nhật Khánh Duy - 2A202602031` |
+| **Role 2: Tool Engineer**               | `src/tools.py`           | Định nghĩa các công cụ (Tools) cho Agent                                                | `Lã Minh Đức - 2A202601261`       |
+| **Role 3: Prompt Engineer**             | `src/prompts.py`         | Viết ReAct System Prompt & phanh Guardrails                                             | `Lâm Việt Hoàng - 2A202601067`    |
+| **Role 4: Core Developer / Integrator** | `src/app.py`             | **Đầu mối kéo code/file của nhóm (`git pull`), Vibe Code lắp ráp thành App hoàn chỉnh** | `Trần Huy Hoàng - 2A202601709`    |
+| **Role 5A: Observability**              | `docs/trace_eval.md`     | Lập bảng Scoring Matrix                                                                 | `Hoàng Tuấn Trung - 2A202601807`  |
+| **Role 5B: Observability**              | `docs/trace_eval.md`     | Soi nhật ký Trace Log                                                                   | `Bùi Hữu Nghĩa - 2A202601880`     |
 
 _Note: Nếu nhóm 6 người, Role 5 tách thành 5A (Trace Analyst) và 5B (Flowchart Architect)._
 
