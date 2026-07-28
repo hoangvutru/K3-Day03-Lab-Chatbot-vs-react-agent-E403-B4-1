@@ -1,0 +1,16 @@
+flowchart TD
+    A[Sinh viên nhập yêu cầu] --> B[Input + security gate]
+    B -->|Từ chối / ngoài phạm vi / injection| C[Safe response, không gọi tool]
+    B -->|Hợp lệ| D{Live LLM?}
+    D -->|Không| E[Offline deterministic router]
+    D -->|Có| F[LLM Decision với history]
+    F -->|Action| G[Allowlist + validate arguments]
+    G --> H[Execute atomic tool]
+    H --> I[Observation JSON]
+    I --> J{Trùng Action hoặc quá 4 iteration?}
+    J -->|Không| F
+    J -->|Có| K[Grounded fallback từ Observation]
+    F -->|Finish| L[Validate course_id trên toàn history]
+    L --> M[Python render dữ kiện từ CSV]
+    E --> M
+    K --> M

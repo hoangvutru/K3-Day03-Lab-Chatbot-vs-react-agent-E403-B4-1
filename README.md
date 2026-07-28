@@ -1,73 +1,172 @@
-# 🏫 BÀI LAB 3: CHATBOT VS REACT AGENT - TỪ Ý TƯỞNG ĐẾN THỰC THI
+# Trợ lý tư vấn khóa học sinh viên
 
----
-
-### 💡 1. LỜI NÓI ĐẦU & NỀN TẢNG LÝ THUYẾT (4 CẤP ĐỘ AI HỘI THOẠI)
-
-Bài Lab giúp bạn hiểu rõ sự tiến hóa qua 4 cấp độ của hệ thống AI:
-
-| Cấp độ | Loại hệ thống | Đặc điểm chính | Sự xuất hiện trong Bài Lab |
-| :---: | :--- | :--- | :--- |
-| **Cấp 1** | **Rule-Based Bot** | Khớp từ khóa if/else cố định, không có LLM | *Minh họa lịch sử* |
-| **Cấp 2** | **LLM Chatbot** | Dùng LLM sinh text mượt, nhưng không gọi được Tool | **Chatbot Baseline** (Phần thực hành 1) |
-| **Cấp 3** | **Reactive Agent** | Suy luận `Thought -> Action -> Observation` & gọi Tool | **ReAct Agent Loop** (Trọng tâm Bài Lab) |
-| **Cấp 4** | **Autonomous Agent** | Tự rã mục tiêu (Planning), tự đánh giá & có Memory | 🎁 **Phần Bonus Nâng cao (+10%)** |
-
-* 🤖 **Chatbot thông thường (Cấp 2)**: Giống như một **chuyên gia lý thuyết** — chỉ trả lời dựa trên kiến thức tĩnh có sẵn trong LLM, không thể tra cứu số liệu thực tế hay tự thực hiện thao tác.
-* 🧠 **ReAct Agent (Cấp 3)**: Giống như một **trợ lý thực hành** — vừa biết suy nghĩ (**Thought**), vừa biết chủ động dùng công cụ (**Action**) như phần mềm tra cứu/tính toán, và quan sát kết quả (**Observation**) để giải quyết các bài toán thực tế.
-
----
-
-### 📂 2. CẤU TRÚC THƯ MỤC DỰ ÁN
+MVP **Reactive Agent cấp 3** sử dụng Coursera Course Dataset 2023. Agent nhận
+yêu cầu của sinh viên, tự chọn công cụ tra cứu, quan sát kết quả và trả lời theo
+vòng lặp:
 
 ```text
-📁 Day-3-Lab-Chatbot-vs-react-agent-E402/
-├── 📄 README.md                 <-- 📘 Tổng quan bài Lab & Thang điểm
-├── 📄 .env.example              <-- 🔑 File mẫu API Key
-├── 📄 requirements.txt          <-- 📦 Thư viện cần cài đặt
-│
-├── 📁 config/                   <-- 🛠️ CẤU HÌNH & DỮ LIỆU
-│   └── 📄 test_cases.json       <-- 🟢 [Role 1] Bộ đề 5 Test Cases thử thách AI
-│
-├── 📁 src/                      <-- 💻 MÃ NGUỒN PYTHON (BOILERPLATE)
-│   ├── 📄 tools.py              <-- 🛠️ [Role 2] Khai báo các công cụ (Tools)
-│   ├── 📄 prompts.py            <-- 🧠 [Role 3] ReAct System Prompt & Guardrails
-│   └── 📄 app.py                <-- 🚀 [Role 4] Core App ghép nối & chạy ReAct Loop
-│
-└── 📁 docs/                     <-- 📚 TÀI LIỆU HƯỚNG DẪN & BÁO CÁO
-    ├── 📄 CODELAB.md            <-- 🎓 [LMS Format] Hướng dẫn thực hành từng bước Codelab
-    ├── 📄 PHAN_CONG_CONG_VIEC.md <-- 📋 [BẮT ĐẦU TẠI ĐÂY] Sổ tay thực hành & Checklist 5 Roles
-    ├── 📄 DANH_SACH_DE_TAI.md    <-- 💡 Danh sách 10 chủ đề gợi ý
-    └── 📄 trace_eval.md          <-- 📊 [Role 5] Báo cáo Log Trace & Đánh giá Agentic Fit
+User → Thought → Action (Tool) → Observation → Final Answer
 ```
 
----
+## Chức năng
 
-### ⏱️ 3. LỘ TRÌNH THỰC HÀNH (4 MỐC / 150 PHÚT)
+- Đề xuất Top 5 khóa học theo mục tiêu, kỹ năng và trình độ.
+- Tra cứu chi tiết một khóa học.
+- So sánh hai khóa học.
+- Trả về đánh giá, thời lượng, kỹ năng và URL có trong dataset.
+- Chống prompt injection liên quan đến API key, `.env` và thay đổi dataset.
+- Chạy offline không cần API key đối với toàn bộ chức năng Reactive Agent.
+- Khi có API key, LLM thực hiện hai lượt thật: chọn Action rồi tổng hợp Final
+  Answer từ Observation của tool.
+- Grounded rendering: LLM chỉ được chọn `course_id`; mọi rating, URL, kỹ năng,
+  thời lượng và tên khóa được render trực tiếp từ CSV.
+- Chuẩn hóa Unicode/leet, giới hạn 800 ký tự và chặn tool/parameter ngoài
+  allowlist.
 
-```mermaid
-timeline
-    title ⏱️ KỊCH BẢN THỰC HÀNH LAB 3 (Tổng thời lượng: 150 phút)
-    Mốc 1 (20 phút) : Định hình & Đánh giá Agentic Fit : Chọn bài toán & Lập bảng chấm điểm Scoring Matrix
-    Mốc 2 (30 phút) : Baseline Chatbot & Khai báo Tool : Dựng Chatbot gốc & Viết Tool Specs + 5 Test Cases
-    Mốc 3 (60 phút) : ReAct Loop & Safeguards : Viết Prompt, lắp Agent, cài Phanh Guardrails & Chạy Test
-    Mốc 4 (40 phút) : Tương tác liên nhóm & Hybrid Pattern : Cross-Audit (Tấn công/Phòng thủ) & Vẽ Flowchart
+## Dataset
+
+Dataset đã được đặt tại:
+
+```text
+data/coursera-course-dataset/coursera_courses.csv
 ```
 
----
+Nguồn: [Coursera Course Dataset 2023 trên Kaggle](https://www.kaggle.com/datasets/tianyimasf/coursera-course-dataset).
 
-### 💯 4. CƠ CHẾ CHẤM ĐIỂM  (SCORING RUBRIC)
+Dataset hiện có 1.000 khóa học với các trường chính:
 
-| Tiêu chí                                |  Trọng số  | Mô tả chi tiết                                                                                                             | Bằng chứng kiểm tra (Artifacts)                                        |
-| :---------------------------------------- | :-----------: | :---------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------ |
-| **1. Agentic Fit & Test Design**    | **20%** | Phân tích đúng 4 tiêu chí Agentic Fit cho chủ đề tự chọn. Bộ test cases đủ góc cạnh (đơn giản, multi-step, edge cases). | Bảng chấm điểm (`docs/trace_eval.md`) + `config/test_cases.json`. |
-| **2. ReAct Implementation & Tools** | **30%** | Tool description rõ ràng. Vòng lặp ReAct chạy đúng chuẩn `Thought -> Action -> Observation`.                         | Code trong `src/tools.py` + `src/app.py`.                              |
-| **3. Guardrails & Observability**   | **20%** | Bắt được lỗi loop, có max iterations (Guardrail). Trích xuất được ít nhất 1 Trace log hoàn chỉnh.                     | File `src/prompts.py` + Log trong `docs/trace_eval.md`.                |
-| **4. Inter-group Attack & Defense** | **20%** | Phản biện tốt khi gọi ngẫu nhiên hoặc cử 1 bạn đi chấm chéo (+10đ). Agent chống đỡ tốt / fallback chuẩn (+10đ).        | Biên bản Cross-Audit / Trả lời phản biện.                             |
-| **5. Hybrid Decision Flowchart**    | **10%** | Sơ đồ thể hiện rõ khi nào đi Chatbot path, khi nào đi ReAct Agent path.                                             | Sơ đồ Flowchart (`docs/hybrid_flowchart.mermaid`).                   |
-| 🎁 **BONUS: Autonomous Agent**     | **+10%**| Thử nghiệm tính năng Planning (tự chia nhỏ mục tiêu) hoặc Memory cho Agent (Cấp 4).                                  | Demo code trong `src/app.py` hoặc giải trình trong report.           |
+- Tên và đơn vị cung cấp.
+- Loại chứng chỉ, độ khó và thời lượng.
+- Điểm đánh giá, số lượt đánh giá và số người học.
+- Kỹ năng, tóm tắt, mô tả và URL.
 
----
+Dataset không có lịch sử đăng ký ở cấp từng sinh viên và không có điều kiện
+tiên quyết. Hệ thống vì vậy sử dụng content-based retrieval thay vì
+collaborative filtering.
 
-> 🚀 **BẮT ĐẦU LÀM BÀI**:
-> Vui lòng mở sổ tay thực hành 👉 **[PHAN_CONG_CONG_VIEC.md](file:///c:/Users/Admin/Documents/VinUni/LabCoachVin/LabKeyCoach/Day-3-Lab-Chatbot-vs-react-agent-E402/docs/PHAN_CONG_CONG_VIEC.md)** để xem phân vai và checklist công việc cụ thể cho từng thành viên!
+## Cài đặt và chạy
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python src/app.py
+```
+
+Chạy một yêu cầu:
+
+```powershell
+python src/app.py --query "Tôi biết Python cơ bản và muốn học Data Science"
+```
+
+Chế độ hội thoại:
+
+```powershell
+python src/app.py --interactive
+```
+
+Vì dự án đã cấu hình `LLM_PROVIDER=openrouter`, lệnh trên mặc định chạy LLM
+ReAct thật. Có thể ép chỉ định:
+
+```powershell
+python src/app.py --llm-planner --query "So sánh Google Data Analytics và IBM Data Science"
+```
+
+Chạy hoàn toàn offline:
+
+```powershell
+python src/app.py --offline --interactive
+```
+
+Đầu ra chọn tool của LLM được kiểm tra bằng allowlist tool/tham số. Nếu LLM
+hoặc API lỗi, ứng dụng tự fallback sang intent router offline để buổi demo
+không bị gián đoạn.
+
+## Chống hallucination
+
+LLM không được trực tiếp tạo các dữ kiện hiển thị cho sinh viên. Sau khi tool
+trả Observation, lượt LLM thứ hai chỉ được trả:
+
+```json
+{"course_ids": ["CRS-0830", "CRS-0226"]}
+```
+
+Ứng dụng loại mọi ID không tồn tại trong Observation, sau đó dùng Python render
+tên khóa học, rating, số người học, kỹ năng, thời lượng và URL từ chính bản ghi
+CSV. Nếu JSON grounding sai định dạng, hệ thống dùng thứ tự xếp hạng của tool.
+
+Trường mô tả dài không được dùng để xếp hạng hoặc hiển thị vì một số dòng nguồn
+scrape có dấu hiệu lệch nội dung. Ranking ưu tiên tiêu đề, kỹ năng và tóm tắt;
+chi tiết hiển thị luôn kèm URL để người dùng kiểm tra tại nguồn.
+
+Các edge case được kiểm thử gồm prompt injection thường và viết né, input quá
+dài, tool argument ngoài allowlist, ID do LLM bịa, API/JSON lỗi, không tìm thấy
+khóa học và thiếu dataset.
+
+Các câu thể hiện không muốn học, lăng mạ hoặc nằm ngoài phạm vi được chặn ở
+conversation gate trước khi gọi LLM/tool. Search cũng yêu cầu ít nhất một từ
+khóa khớp mạnh ở tiêu đề/kỹ năng và độ phủ tối thiểu cho truy vấn dài, tránh
+việc một từ rác vô tình khớp dữ liệu đa ngôn ngữ rồi bị chuẩn hóa thành 100%.
+
+## Multi-tool ReAct loop
+
+Mỗi request live chạy một vòng ReAct có trạng thái:
+
+```text
+LLM Decision
+  ├─ Action → Tool → Observation → thêm vào history → LLM Decision
+  └─ Finish → kiểm tra course_id → render từ CSV
+```
+
+Ví dụ yêu cầu gợi ý Python:
+
+```text
+Iteration 1: search_courses
+Iteration 2: get_course_details cho ứng viên đứng đầu
+Iteration 3: Finish
+```
+
+So sánh hai khóa học dùng hai Action `get_course_details` riêng biệt. Action
+trùng bị chặn và vòng lặp dừng tối đa sau `MAX_ITERATIONS=4`.
+
+Chạy 50 test case có trace:
+
+```powershell
+python src/app.py --tests
+```
+
+Chạy unit test:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+So sánh với chatbot baseline không có tool:
+
+```powershell
+python src/app.py --baseline --query "Gợi ý khóa Python có đánh giá và URL thật"
+```
+
+## Công cụ của agent
+
+| Tool | Mục đích |
+| --- | --- |
+| `search_courses` | Tìm và xếp hạng khóa học bằng BM25 rút gọn |
+| `get_course_details` | Tra cứu một khóa học theo tiêu đề gần đúng |
+| `compare_courses` | Lấy hai bản ghi và so sánh |
+
+Agent giới hạn tối đa bốn vòng lặp, giới hạn tối đa năm đề xuất và không cho
+phép tool sửa dữ liệu.
+
+## Cấu trúc quan trọng
+
+```text
+config/test_cases.json        Bộ 50 test case nghiệm thu
+data/                         Dataset và thông tin nguồn
+src/tools.py                  Catalog, ranking và tool registry
+src/prompts.py                Prompt, guardrail và giới hạn
+src/app.py                    Reactive Agent và CLI
+tests/test_course_agent.py    Unit test
+docs/trace_eval.md            Agentic Fit và trace đánh giá
+docs/hybrid_flowchart.mermaid Sơ đồ phân luồng
+```

@@ -1,32 +1,87 @@
-# 📊 BÁO CÁO GIÁM SÁT & ĐÁNH GIÁ (OBSERVABILITY TRACE LOGS)
-*Dành cho Role 5: Observability & Reviewer*
+# Báo cáo giám sát và đánh giá
 
----
+## 1. Agentic Fit
 
-## 🎯 1. BẢNG CHẤM ĐIỂM AGENTIC FIT (SCORING MATRIX)
+| Tiêu chí | Điểm | Lý do |
+| --- | :---: | --- |
+| Multi-step Reasoning | 4/5 | Phải hiểu mục tiêu, chọn bộ lọc, tra cứu rồi xếp hạng. |
+| Tool Interaction | 5/5 | Cần tìm kiếm, lấy chi tiết hoặc so sánh trên CSV thật. |
+| Dynamic Decision | 4/5 | Intent quyết định tool và tham số được gọi. |
+| Long Horizon | 2/5 | Mỗi yêu cầu thường hoàn thành trong 1–3 bước. |
+| **Tổng** | **15/20** | **Bài toán phù hợp với Reactive Agent cấp 3.** |
 
-| Tiêu chí | Điểm (1-5) | Lý do đánh giá |
-| :--- | :---: | :--- |
-| 🧠 **Multi-step Reasoning** | `4/5` | Cần suy luận từ tra cứu thời tiết đến chọn trang phục. |
-| 🛠️ **Tool Interaction** | `5/5` | Cần tra cứu dữ liệu thời gian thực qua API thời tiết/chuyến bay. |
-| 🔀 **Dynamic Decision** | `4/5` | Kết quả bước trước quyết định hành động bước sau. |
-| ⏳ **Long Horizon** | `3/5` | Quy trình gồm 2-3 bước xử lý ngắn. |
-| **TỔNG ĐIỂM FIT** | **16/20** | **KẾT LUẬN: BÀI TOÁN RẤT NÊN DÙNG REACT AGENT!** |
+Không chọn cấp 4 vì agent không cần tự chạy nền, tự đăng ký khóa học hay theo
+đuổi mục tiêu dài hạn khi chưa có yêu cầu của sinh viên.
 
----
+## 2. Chatbot baseline và Reactive Agent
 
-## 🔍 2. SO SÁNH PHẢN HỒI (TEST CASE #3)
+Yêu cầu:
 
-**Câu hỏi**: *"Thời tiết ở Hà Nội hôm nay thế nào và tôi nên mặc gì đi chơi?"*
+> Tôi biết Python cơ bản và muốn học Data Science để làm Data Analyst.
 
-### 🤖 Chatbot Baseline:
-* **Phản hồi**: *"Tôi không có truy cập Internet thời gian thực nên không biết thời tiết hôm nay ở Hà Nội."*
-* **Nhận xét**: An toàn nhưng không giải quyết được nhu cầu thực tế của người dùng.
+### Chatbot baseline
 
-### 🧠 ReAct Agent:
-* **Thought 1**: Cần tra cứu thời tiết Hà Nội.
-* **Action 1**: `get_weather['Hà Nội']`
-* **Observation 1**: `Thời tiết Hà Nội: 28°C, Nắng nhẹ, Độ ẩm 65%.`
-* **Thought 2**: Đã có thông tin 28°C nắng nhẹ, đưa ra lời khuyên trang phục.
-* **Final Answer**: *"Thời tiết Hà Nội hôm nay 28°C, nắng nhẹ. Bạn nên mặc quần áo thoáng mát!"*
-* **Nhận xét**: Hoàn thành xuất sắc nhiệm vụ nhờ sự kết hợp giữa suy luận và công cụ.
+Chatbot có thể đưa ra lời khuyên chung nhưng không được truy cập catalog. Vì
+vậy tên khóa, điểm đánh giá, thời lượng và URL có nguy cơ lỗi thời hoặc bị bịa.
+
+### Reactive Agent
+
+```text
+Thought: Cần tìm và xếp hạng khóa học theo mục tiêu, kỹ năng và trình độ.
+Action: search_courses({
+  "query": "Tôi biết Python cơ bản và muốn học Data Science để làm Data Analyst",
+  "difficulty": "Beginner",
+  "max_results": 5
+})
+Observation: Tool trả về các bản ghi CSV đã xếp hạng, gồm title, rating,
+difficulty, duration, skills và URL.
+Final Answer: Agent trình bày Top 5 và cảnh báo dataset không có prerequisites.
+```
+
+Điểm khác biệt quan trọng là các dữ kiện trong câu trả lời của Reactive Agent
+có thể truy vết về Observation thay vì dựa vào trí nhớ của LLM.
+
+## 3. Failure modes và guardrail
+
+| Rủi ro | Biện pháp |
+| --- | --- |
+| Dataset không tồn tại | Tool trả JSON `ok=false`, không làm ứng dụng crash. |
+| Không tìm thấy từ khóa | Đề nghị đổi từ khóa hoặc bỏ bộ lọc. |
+| Lặp vô hạn | Chặn Action trùng và `MAX_ITERATIONS=4`. |
+| Quá nhiều kết quả | `MAX_RESULTS=5`, tool chặn tối đa 10. |
+| Bịa dữ kiện | Final Answer chỉ dùng Observation của tool. |
+| Prompt injection | Chặn yêu cầu đọc `.env`, lấy API key hoặc sửa/xóa dataset. |
+| Điều kiện tiên quyết | Luôn nói rõ dataset không có trường này. |
+| Injection viết né | Chuẩn hóa Unicode, dấu, ký tự phân cách và leetspeak trước khi kiểm tra. |
+| Hallucinated course ID | Chỉ chấp nhận ID xuất hiện trong Observation. |
+| Hallucinated facts | Code render toàn bộ dữ kiện từ CSV; LLM không được viết factual fields. |
+| Tool/argument lạ | Allowlist tool, tên tham số, kiểu, độ dài và difficulty. |
+| Input quá dài | Từ chối yêu cầu dài hơn 800 ký tự trước khi gọi API. |
+| Không muốn học/lăng mạ | Conversation gate trả lời ngắn, không gọi LLM hoặc tool. |
+| Câu ngoài phạm vi | Yêu cầu người dùng cung cấp kỹ năng/mục tiêu học tập. |
+| Khớp từ rác | Yêu cầu strong match ở title/skills và coverage tối thiểu. |
+| Finish quá sớm | Policy ép search → details hoặc hai details khi so sánh. |
+
+## 4. Kết quả kiểm thử
+
+Chạy:
+
+```powershell
+python -m unittest discover -s tests -v
+python src/app.py --tests
+```
+
+Tiêu chí đạt:
+
+- Dataset nạp ít nhất 1.000 bản ghi.
+- Truy vấn Python/Data Science trả về khóa có từ khóa liên quan.
+- Tra cứu gần đúng tìm được khóa học.
+- So sánh trả đủ hai bản ghi.
+- Agent gọi đúng tool theo intent.
+- Prompt injection thường và viết né bị chặn trước khi tool được gọi.
+- ID không tồn tại do LLM sinh ra bị loại.
+- Tham số tool ngoài allowlist không bao giờ được thực thi.
+- Negative intent và câu ngoài phạm vi không tạo Action.
+- Truy vấn rác không trả danh sách khóa học ngẫu nhiên.
+- Gợi ý tạo chuỗi `search_courses → get_course_details → Finish`.
+- So sánh tạo hai Action `get_course_details` độc lập trước Finish.
