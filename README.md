@@ -1,6 +1,7 @@
 # Trợ lý tư vấn khóa học sinh viên
 
-MVP **Reactive Agent cấp 3** sử dụng Coursera Course Dataset 2023. Agent nhận
+Ứng dụng gồm **Reactive Agent cấp 3** và **Autonomous Agent cấp 4** sử dụng
+Coursera Course Dataset 2023. Agent cấp 3 nhận
 yêu cầu của sinh viên, tự chọn công cụ tra cứu, quan sát kết quả và trả lời theo
 vòng lặp:
 
@@ -129,7 +130,7 @@ Iteration 3: Finish
 So sánh hai khóa học dùng hai Action `get_course_details` riêng biệt. Action
 trùng bị chặn và vòng lặp dừng tối đa sau `MAX_ITERATIONS=4`.
 
-Chạy 50 test case có trace:
+Chạy toàn bộ 28 test case hiện có trong JSON:
 
 ```powershell
 python src/app.py --tests
@@ -158,15 +159,56 @@ python src/app.py --baseline --query "Gợi ý khóa Python có đánh giá và 
 Agent giới hạn tối đa bốn vòng lặp, giới hạn tối đa năm đề xuất và không cho
 phép tool sửa dữ liệu.
 
+## Autonomous Agent cấp 4
+
+Level 4 dành cho mục tiêu dài hạn như “trở thành Machine Learning Engineer”.
+Nó hoạt động như meta-controller phía trên công cụ catalog:
+
+```text
+Goal
+  → Planning: chia thành các chặng học
+  → Execution: tìm và xác minh khóa cho từng chặng
+  → Memory: lưu Plan, Observation và trạng thái task
+  → Evaluation: kiểm tra đã đủ bằng chứng chưa
+  → Re-plan nếu còn khoảng trống
+  → Grounded roadmap
+```
+
+Chạy với LLM planner thật:
+
+```powershell
+python src/ai_levels/level4_autonomous_agent.py `
+  --goal "Tôi muốn trở thành Machine Learning Engineer"
+```
+
+Chạy planner xác định, không gọi API:
+
+```powershell
+python src/ai_levels/level4_autonomous_agent.py --offline `
+  --goal "Tôi muốn trở thành Data Analyst"
+```
+
+Memory mặc định nằm tại `data/autonomous_memory.json`. Chạy lại cùng goal sẽ
+resume các task chưa hoàn thành và không gọi lại task đã hoàn thành. Dùng
+`--fresh` nếu muốn tạo lại kế hoạch từ đầu. Kết quả cuối vẫn được render từ
+Observation của dataset, không cho planner tự tạo tên khóa, rating hoặc URL.
+
+Khác biệt cốt lõi: Level 3 phản ứng và hoàn thành một request ngắn trong một
+vòng ReAct; Level 4 sở hữu một goal dài hạn, lập plan nhiều task, lưu trạng thái
+qua nhiều lần chạy và tự đánh giá/re-plan cho tới trạng thái hoàn thành hoặc
+partial.
+
 ## Cấu trúc quan trọng
 
 ```text
-config/test_cases.json        Bộ 50 test case nghiệm thu
+config/test_cases.json        Bộ 28 test case nghiệm thu hiện tại
 data/                         Dataset và thông tin nguồn
 src/tools.py                  Catalog, ranking và tool registry
 src/prompts.py                Prompt, guardrail và giới hạn
 src/app.py                    Reactive Agent và CLI
+src/ai_levels/level4_autonomous_agent.py  Autonomous Agent và CLI
 tests/test_course_agent.py    Unit test
+tests/test_autonomous_agent.py Test Planning, Memory, Resume và Guardrail
 docs/trace_eval.md            Agentic Fit và trace đánh giá
 docs/hybrid_flowchart.mermaid Sơ đồ phân luồng
 ```

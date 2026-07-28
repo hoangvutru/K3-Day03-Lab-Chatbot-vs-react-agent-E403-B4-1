@@ -10,8 +10,23 @@
 | Long Horizon | 2/5 | Mỗi yêu cầu thường hoàn thành trong 1–3 bước. |
 | **Tổng** | **15/20** | **Bài toán phù hợp với Reactive Agent cấp 3.** |
 
-Không chọn cấp 4 vì agent không cần tự chạy nền, tự đăng ký khóa học hay theo
-đuổi mục tiêu dài hạn khi chưa có yêu cầu của sinh viên.
+Với câu hỏi tra cứu đơn lẻ, cấp 3 vẫn là lựa chọn phù hợp vì agent không cần tự
+chạy nền hay tự đăng ký khóa học. Dự án hiện bổ sung cấp 4 cho trường hợp người
+dùng đưa ra mục tiêu dài hạn: agent chia goal thành nhiều chặng, lưu tiến độ,
+resume và tự đánh giá/re-plan. Level 4 không tự đăng ký khóa và không mở rộng
+quyền ghi ra ngoài file Memory cục bộ.
+
+### So sánh cấp 3 và cấp 4
+
+| Thuộc tính | Cấp 3 Reactive Agent | Cấp 4 Autonomous Agent |
+| --- | --- | --- |
+| Đơn vị đầu vào | Một câu hỏi/request | Một goal dài hạn |
+| Điều phối | Chọn Action kế tiếp từ Observation | Lập plan nhiều task rồi điều phối từng task |
+| Bộ nhớ | Ngữ cảnh trong phiên | Goal/Plan/Progress bền vững trên JSON |
+| Dừng | Finish hoặc `MAX_ITERATIONS` | Goal Evaluation: completed/partial |
+| Phục hồi | Fallback trong request | Resume task pending ở lần chạy sau |
+| Tự sửa kế hoạch | Không | Có một vòng re-plan khi thiếu bằng chứng |
+| Grounding | Observation của tool | Observation của mọi task trong plan |
 
 ## 2. Chatbot baseline và Reactive Agent
 
