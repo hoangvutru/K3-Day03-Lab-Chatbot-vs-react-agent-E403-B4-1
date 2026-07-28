@@ -6,6 +6,7 @@ File chính ghép nối tất cả các thành phần: Tools + Prompts + Test Ca
 import json
 import os
 import sys
+from typing import Any, Dict, List
 from dotenv import load_dotenv
 
 # Đảm bảo import các module cùng thư mục src/ hoạt động mượt mà
@@ -18,8 +19,7 @@ if sys.stdout.encoding != 'utf-8':
     except Exception:
         pass
 
-# Import các thành phần từ file của Role 2, Role 3 & Multi-Provider Adapter
-from tools import AVAILABLE_TOOLS, get_weather, search_flights
+# Nhánh baseline cố ý không import tools để giữ code path hoàn toàn tool-free.
 from prompts import CHATBOT_BASELINE_PROMPT, REACT_SYSTEM_PROMPT, MAX_ITERATIONS
 from providers import get_llm_provider
 
@@ -38,22 +38,52 @@ def load_test_cases():
         return json.load(f)
 
 
-def run_baseline_chatbot(user_query: str, provider):
+def run_baseline_chatbot(user_query: str, provider) -> Dict[str, Any]:
     """
-    Dựng Chatbot gốc (Baseline) không có công cụ.
+    Chạy protocol baseline: system prompt + user message -> đúng một LLM call.
+
+    Hàm này không nhận tool schema, không import tool và không thực thi action.
+    Metadata trả về giúp Role 5 kiểm tra trực tiếp số lần gọi LLM/tool.
     """
     print(f"\n💬 [CHATBOT BASELINE] Câu hỏi: {user_query}")
     print(f"⚙️ System Prompt: {CHATBOT_BASELINE_PROMPT.strip()}")
-    
-    # Gọi LLM Provider thực hiện sinh câu trả lời
+
+    # Dòng duy nhất gọi model trong toàn bộ hàm baseline.
     response = provider.generate(user_query, system_prompt=CHATBOT_BASELINE_PROMPT)
     print(f"🤖 Chatbot trả lời:\n{response}")
+    print("📏 Metrics: llm_calls=1, tool_calls=0")
+
+    return {
+        "question": user_query,
+        "raw_answer": response,
+        "llm_calls": 1,
+        "tool_calls": 0,
+    }
+
+
+def run_baseline_suite(test_cases: List[Dict[str, Any]], provider) -> List[Dict[str, Any]]:
+    """Chạy baseline độc lập trên toàn bộ test case, mỗi case đúng một LLM call."""
+    results = []
+    for test_case in test_cases:
+        result = run_baseline_chatbot(test_case["question"], provider)
+        result.update(
+            {
+                "id": test_case["id"],
+                "category": test_case["category"],
+                "expected_behavior": test_case["expected_behavior"],
+            }
+        )
+        results.append(result)
+    return results
 
 
 def run_react_agent(user_query: str, provider):
     """
     Dựng vòng lặp ReAct Agent (Thought -> Action -> Observation) có Guardrails.
     """
+    # Tool chỉ được nạp khi người gọi chủ động chạy nhánh Agent.
+    from tools import get_weather
+
     print(f"\n🤖 [REACT AGENT] Câu hỏi: {user_query}")
     step = 0
     
@@ -91,11 +121,12 @@ if __name__ == "__main__":
     tests = load_test_cases()
     print(f"✅ Đã tải thành công {len(tests)} Test Cases từ config/test_cases.json\n")
     
-    # Chạy thử câu test số 3
-    sample_query = tests[2]["question"]
-    
-    print("--- DEMO 1: CHẠY TRÊN CHATBOT BASELINE ---")
-    run_baseline_chatbot(sample_query, provider)
-    
-    print("\n--- DEMO 2: CHẠY TRÊN REACT AGENT ---")
-    run_react_agent(sample_query, provider)
+    print("--- CHẠY CHATBOT BASELINE TRÊN 5 TEST CASE ---")
+    results = run_baseline_suite(tests, provider)
+
+    total_llm_calls = sum(result["llm_calls"] for result in results)
+    total_tool_calls = sum(result["tool_calls"] for result in results)
+    print("\n--- TỔNG KẾT BASELINE ---")
+    print(f"Số test case: {len(results)}")
+    print(f"Tổng LLM calls: {total_llm_calls} (1 call/case)")
+    print(f"Tổng tool calls: {total_tool_calls}")

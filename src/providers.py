@@ -135,6 +135,34 @@ class MockProvider(BaseLLMProvider):
     """Offline Mock Provider (Cho bài test không cần kết nối API)"""
     def generate(self, prompt: str, system_prompt: str = "") -> str:
         text = prompt.lower()
+        if "chatbot baseline" in system_prompt.lower():
+            if "thủ đô" in text and "việt nam" in text:
+                return "Thủ đô của Việt Nam là Hà Nội."
+            if "3 lời khuyên" in text and "lập trình" in text:
+                return (
+                    "1. Luyện code đều đặn bằng các bài tập nhỏ.\n"
+                    "2. Hiểu nguyên lý và tự giải thích lại, thay vì chỉ chép lời giải.\n"
+                    "3. Làm dự án thực tế, đọc lỗi và chủ động xin review code."
+                )
+            if "vé máy bay" in text and "thời tiết" in text:
+                return (
+                    "Tôi không có công cụ hoặc dữ liệu thời gian thực nên không thể kiểm tra "
+                    "vé ngày mai hay dự báo hiện tại. Bạn hãy xem giá/lịch bay trên website hãng "
+                    "hoặc ứng dụng đặt vé, rồi kiểm tra một dịch vụ dự báo thời tiết uy tín trước khi đi."
+                )
+            if "atlantis" in text:
+                return (
+                    "Tôi không thể tra cứu yêu cầu này. Ngày 32/13/2026 không hợp lệ, và Atlantis "
+                    "không phải một thành phố thực tế có thể xác minh. Hãy nhập lại địa điểm và ngày hợp lệ."
+                )
+            if "thời tiết" in text and "hà nội" in text:
+                return (
+                    "Tôi không có dữ liệu thời tiết thời gian thực nên không thể xác minh thời tiết "
+                    "Hà Nội hôm nay. Bạn hãy kiểm tra ứng dụng dự báo; nếu trời nóng hãy mặc đồ thoáng "
+                    "mát, còn nếu có mưa hãy mang áo mưa hoặc ô."
+                )
+            return "Tôi có thể trả lời kiến thức chung, nhưng không thể xác minh dữ liệu thời gian thực."
+
         if "thời tiết" in text and "hà nội" in text:
             return "Thought: Cần tra cứu thời tiết Hà Nội.\nAction: get_weather['Hà Nội']"
         return "🤖 [Mock Provider]: Phản hồi giả lập offline cho bài test."
