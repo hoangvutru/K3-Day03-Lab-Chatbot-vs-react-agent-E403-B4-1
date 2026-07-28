@@ -1,0 +1,425 @@
+{
+  "version": 1,
+  "goals": {
+    "goal-57c51c4b8e3e": {
+      "goal": "Tôi là sinh viên năm 2, đã biết Python cơ bản và muốn trở thành Machine Learning Engineer trong 12 tháng. Hãy lập lộ trình từ nền tảng đến nâng cao, đề xuất khóa học phù hợp cho từng giai đoạn và tự kiểm tra xem lộ trình đã bao phủ Machine Learning, Deep Learning và MLOps chưa.",
+      "status": "completed",
+      "plan_source": "llm",
+      "plan": [
+        {
+          "task_id": "task-1",
+          "objective": "Nắm vững kiến thức toán học cần thiết cho Machine Learning (Đại số tuyến tính, Giải tích)",
+          "query": "linear algebra for machine learning OR calculus for machine learning",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0654",
+            "CRS-0692"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-2",
+          "objective": "Hiểu các khái niệm cơ bản của Machine Learning và các thuật toán phổ biến",
+          "query": "introduction to machine learning OR supervised learning OR unsupervised learning",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0967",
+            "CRS-0908"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-3",
+          "objective": "Thành thạo các thư viện Python cho Machine Learning (NumPy, Pandas, Scikit-learn)",
+          "query": "python for machine learning numpy pandas scikit-learn",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0669",
+            "CRS-0561"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-4",
+          "objective": "Hiểu và áp dụng các mô hình Deep Learning cơ bản (Mạng nơ-ron truyền thẳng, CNNs, RNNs)",
+          "query": "introduction to deep learning OR neural networks OR convolutional neural networks OR recurrent neural networks",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0562",
+            "CRS-0179"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-5",
+          "objective": "Xây dựng và triển khai các mô hình Machine Learning với các công cụ MLOps",
+          "query": "mlops fundamentals OR machine learning operations",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0658",
+            "CRS-0245"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-6",
+          "objective": "Tìm hiểu các chủ đề nâng cao trong Machine Learning và Deep Learning (ví dụ: Reinforcement Learning, NLP, Computer Vision)",
+          "query": "advanced machine learning OR reinforcement learning OR natural language processing OR computer vision",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0774",
+            "CRS-0658"
+          ],
+          "error": ""
+        }
+      ],
+      "observations": [
+        {
+          "task_id": "task-1",
+          "courses": [
+            {
+              "course_id": "CRS-0654",
+              "title": "Linear Algebra for Machine Learning and Data Science",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.5,
+              "reviews": 908,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/machine-learning-linear-algebra",
+              "enrolled": 68047,
+              "skills": [
+                "Machine Learning",
+                "Linear Equation",
+                "Eigenvalues And Eigenvectors",
+                "Linear Algebra",
+                "Determinants"
+              ],
+              "summary": "Represent data as vectors and matrices and identify their properties using concepts of singularity, rank, and linear independence Apply common vector and matrix algebra operations like dot product, inverse, and determinants Express certain types of matrix operations as linear transformation, and apply concepts of eigenvalues and eigenvectors to machine learning problems",
+              "description": "After completing this course, learners will be able to:\n• Represent data as vectors and matrices and identify their properties using concepts of singularity, rank, and linear independence, etc.\n• Apply common vector and matrix algebra operations like dot product, inverse, and determinants \n• Express certain types of matrix operations as linear tran",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0692",
+              "title": "Mathematics for Machine Learning: Linear Algebra",
+              "organization": "Imperial College London",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.7,
+              "reviews": 11800,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/linear-algebra-machine-learning",
+              "enrolled": 352572,
+              "skills": [
+                "Eigenvalues And Eigenvectors",
+                "Basis (Linear Algebra)",
+                "Transformation Matrix",
+                "Linear Algebra"
+              ],
+              "summary": "",
+              "description": "In this course on Linear Algebra we look at what linear algebra is and how it relates to vectors and matrices. Then we look through what vectors and matrices are and how to work with them, including the knotty problem of eigenvalues and eigenvectors, and how to use these to solve problems. Finally  we look at how to use these to do fun things with ",
+              "match_score": 83.0
+            }
+          ],
+          "recorded_at": "2026-07-28T05:07:53.858277+00:00"
+        },
+        {
+          "task_id": "task-2",
+          "courses": [
+            {
+              "course_id": "CRS-0967",
+              "title": "Unsupervised Learning, Recommenders, Reinforcement Learning",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.9,
+              "reviews": 1900,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/unsupervised-learning-recommenders-reinforcement-learning",
+              "enrolled": 131435,
+              "skills": [
+                "Collaborative Filtering",
+                "Unsupervised Learning",
+                "Recommender Systems",
+                "Reinforcement Learning",
+                "Anomaly Detection"
+              ],
+              "summary": "Use unsupervised learning techniques for unsupervised learning: including clustering and anomaly detection Build recommender systems with a collaborative filtering approach and a content-based deep learning method Build a deep reinforcement learning model",
+              "description": "In the third course of the Machine Learning Specialization, you will:\n• Use unsupervised learning techniques for unsupervised learning: including clustering and anomaly detection.\n• Build recommender systems with a collaborative filtering approach and a content-based deep learning method.\n• Build a deep reinforcement learning model.\n\nThe Machine Le",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0908",
+              "title": "Supervised Machine Learning: Regression and Classification",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.9,
+              "reviews": 14700,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/machine-learning",
+              "enrolled": 468943,
+              "skills": [
+                "Regularization to Avoid Overfitting",
+                "Gradient Descent",
+                "Supervised Learning",
+                "Linear Regression",
+                "Logistic Regression for Classification"
+              ],
+              "summary": "Build machine learning models in Python using popular machine learning libraries NumPy & scikit-learn Build & train supervised machine learning models for prediction & binary classification tasks, including linear regression & logistic regression",
+              "description": "In the first course of the Machine Learning Specialization, you will:\n• Build machine learning models in Python using popular machine learning libraries NumPy and scikit-learn.\n• Build and train supervised machine learning models for prediction and binary classification tasks, including linear regression and logistic regression\n\nThe Machine Learnin",
+              "match_score": 90.4
+            }
+          ],
+          "recorded_at": "2026-07-28T05:07:53.881885+00:00"
+        },
+        {
+          "task_id": "task-3",
+          "courses": [
+            {
+              "course_id": "CRS-0669",
+              "title": "Machine Learning with Python",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.7,
+              "reviews": 14700,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/learn/machine-learning-with-python",
+              "enrolled": 376933,
+              "skills": [
+                "SciPy and scikit-learn",
+                "Machine Learning",
+                "regression",
+                "classification",
+                "Hierarchical Clustering"
+              ],
+              "summary": "Describe the various types of Machine Learning algorithms and when to use them Compare and contrast linear classification methods including multiclass prediction, support vector machines, and logistic regression Write Python code that implements various classification techniques including K-Nearest neighbors (KNN), decision trees, and regression trees Evaluate the results from simple linear, non-linear, and multiple regression on a data set using evaluation metrics",
+              "description": "Get ready to dive into the world of Machine Learning (ML) by using Python! This course is for you whether you want to advance your Data Science career or get started in Machine Learning and Deep Learning.  \nThis course will begin with a gentle introduction to Machine Learning and what it is, with topics like supervised vs unsupervised learning, lin",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0561",
+              "title": "Introduction to Data Science in Python",
+              "organization": "University of Michigan",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.6,
+              "reviews": 84600,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/learn/python-data-analysis",
+              "enrolled": 82392,
+              "skills": [
+                "Python Programming",
+                "Numpy",
+                "Pandas",
+                "Data Cleansing"
+              ],
+              "summary": "Describe what data science and machine learning are, their applications & use cases, and various types of tasks performed by data scientists Gain hands-on familiarity with common data science tools including JupyterLab, R Studio, GitHub and Watson Studio Develop the mindset to work like a data scientist, and follow a methodology to tackle different types of data science problems Write SQL statements and query Cloud databases using Python from Jupyter notebooks",
+              "description": "Interested in learning more about data science, but don’t know where to start? This 4-course Specialization from IBM will provide you with the key foundational skills any data scientist needs to prepare you for a career in data science or further advanced learning in the field.  \nThis Specialization will introduce you to what data science is and wh",
+              "match_score": 72.7
+            }
+          ],
+          "recorded_at": "2026-07-28T05:07:53.900546+00:00"
+        },
+        {
+          "task_id": "task-4",
+          "courses": [
+            {
+              "course_id": "CRS-0562",
+              "title": "Introduction to Deep Learning & Neural Networks with Keras",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.5,
+              "reviews": 26800,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/learn/introduction-to-deep-learning-with-keras",
+              "enrolled": 756398,
+              "skills": [
+                "Deep Learning",
+                "Artificial Neural Network",
+                "Artificial Intelligence (AI)",
+                "Machine Learning",
+                "keras"
+              ],
+              "summary": "Understand techniques such as lambdas and manipulating csv files Describe common Python functionality and features used for data science Query DataFrame structures for cleaning and processing Explain distributions, sampling, and t-tests",
+              "description": "This course will introduce the learner to the basics of the python programming environment, including fundamental python programming techniques such as lambdas, reading and manipulating csv files, and the numpy library. The course will introduce data manipulation and cleaning techniques using the popular python pandas data science library and intro",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0179",
+              "title": "Convolutional Neural Networks",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.7,
+              "reviews": 8000,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/learn/convolutional-neural-networks",
+              "enrolled": 52327,
+              "skills": [
+                "Deep Learning",
+                "Facial Recognition System",
+                "Convolutional Neural Network",
+                "Tensorflow",
+                "Object Detection and Segmentation"
+              ],
+              "summary": "Major construction management fundamentals, key project scheduling techniques, types of cost estimates and monitoring project cash flow",
+              "description": "The Construction Management specialization is curated for professionals in the construction and civil engineering industry looking to advance their careers. Through this specialization, students will gain comprehensive industry knowledge along with the latest trends and development within the industry. This 5-course specialization will cover the ma",
+              "match_score": 98.2
+            }
+          ],
+          "recorded_at": "2026-07-28T05:07:53.917191+00:00"
+        },
+        {
+          "task_id": "task-5",
+          "courses": [
+            {
+              "course_id": "CRS-0658",
+              "title": "MLOps | Machine Learning Operations",
+              "organization": "Duke University",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.0,
+              "reviews": 115,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/specializations/mlops-machine-learning-duke",
+              "enrolled": 5105,
+              "skills": [
+                "Data Management",
+                "Devops",
+                "MLOps",
+                "Machine Learning",
+                "Github",
+                "Python Programming",
+                "Data Analysis",
+                "Microsoft Azure"
+              ],
+              "summary": "Master Python fundamentals, MLOps principles, and data management to build and deploy ML models in production environments. Utilize Amazon Sagemaker / AWS, Azure, MLflow, and Hugging Face for end-to-end ML solutions, pipeline creation, and API development. Fine-tune and deploy Large Language Models (LLMs) and containerized models using the ONNX format with Hugging Face. Design a full MLOps pipeline with MLflow, managing projects, models, and tracking system features.",
+              "description": "This comprehensive course series is perfect for individuals with programming knowledge such as software developers, data scientists, and researchers. You'll acquire critical MLOps skills, including the use of Python and Rust, utilizing GitHub Copilot to enhance productivity, and leveraging platforms like Amazon SageMaker, Azure ML, and MLflow. You'",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0245",
+              "title": "Deploying Machine Learning Models in Production",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.8,
+              "reviews": 141300,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/learn/deploying-machine-learning-models-in-production",
+              "enrolled": 808743,
+              "skills": [
+                "TensorFlow Serving",
+                "Model Monitoring",
+                "Model Registries",
+                "Machine Learning Operations (MLOps)",
+                "Generate Data Protection Regulation (GDPR)"
+              ],
+              "summary": "Build and train deep neural networks, identify key architecture parameters, implement vectorized neural networks and deep learning to applications Train test sets, analyze variance for DL applications, use standard techniques and optimization algorithms, and build neural networks in TensorFlow Build a CNN and apply it to detection and recognition tasks, use neural style transfer to generate art, and apply algorithms to image and video data Build and train RNNs, work with NLP and Word Embeddings, and use HuggingFace tokenizers and transformer models to perform NER and Question Answering",
+              "description": "The Deep Learning Specialization is a foundational program that will help you understand the capabilities, challenges, and consequences of deep learning and prepare you to participate in the development of leading-edge AI technology. \nIn this Specialization, you will build and train neural network architectures such as Convolutional Neural Networks",
+              "match_score": 59.6
+            }
+          ],
+          "recorded_at": "2026-07-28T05:07:53.934264+00:00"
+        },
+        {
+          "task_id": "task-6",
+          "courses": [
+            {
+              "course_id": "CRS-0774",
+              "title": "Practical Data Science on the AWS Cloud",
+              "organization": "Multiple educators",
+              "certificate_type": "Specialization",
+              "duration": "1 - 3 Months",
+              "rating": 4.7,
+              "reviews": 4000,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/specializations/practical-data-science",
+              "enrolled": 42211,
+              "skills": [
+                "Natural Language Processing with BERT",
+                "ML Pipelines and ML Operations (MLOps)",
+                "A/B Testing and Model Deployment",
+                "Data Labeling at Scale",
+                "Automated Machine Learning (AutoML)"
+              ],
+              "summary": "",
+              "description": "Design modern switched-mode power converters; create high-performance control loops around power converters; understand efficiency, power density and cost trade-offs\nBy 2030, 80% of all electrical energy will be processed by power electronics. Professional advantages continue to grow for technical engineers who understand the fundamental principles",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0658",
+              "title": "MLOps | Machine Learning Operations",
+              "organization": "Duke University",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.0,
+              "reviews": 115,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/specializations/mlops-machine-learning-duke",
+              "enrolled": 5105,
+              "skills": [
+                "Data Management",
+                "Devops",
+                "MLOps",
+                "Machine Learning",
+                "Github",
+                "Python Programming",
+                "Data Analysis",
+                "Microsoft Azure"
+              ],
+              "summary": "Master Python fundamentals, MLOps principles, and data management to build and deploy ML models in production environments. Utilize Amazon Sagemaker / AWS, Azure, MLflow, and Hugging Face for end-to-end ML solutions, pipeline creation, and API development. Fine-tune and deploy Large Language Models (LLMs) and containerized models using the ONNX format with Hugging Face. Design a full MLOps pipeline with MLflow, managing projects, models, and tracking system features.",
+              "description": "This comprehensive course series is perfect for individuals with programming knowledge such as software developers, data scientists, and researchers. You'll acquire critical MLOps skills, including the use of Python and Rust, utilizing GitHub Copilot to enhance productivity, and leveraging platforms like Amazon SageMaker, Azure ML, and MLflow. You'",
+              "match_score": 76.6
+            }
+          ],
+          "recorded_at": "2026-07-28T05:07:53.952447+00:00"
+        }
+      ],
+      "evaluations": [
+        {
+          "complete": true,
+          "unique_courses": 11,
+          "difficulty_levels": [
+            "Advanced",
+            "Beginner",
+            "Intermediate"
+          ],
+          "pending_tasks": 0,
+          "failed_tasks": 0,
+          "reason": "Đủ bằng chứng để tạo lộ trình."
+        }
+      ],
+      "replans": 0,
+      "created_at": "2026-07-28T05:07:53.535654+00:00",
+      "updated_at": "2026-07-28T05:07:53.955449+00:00"
+    }
+  }
+}

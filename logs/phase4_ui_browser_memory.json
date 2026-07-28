@@ -1,0 +1,1410 @@
+{
+  "version": 1,
+  "goals": {
+    "goal-4c72cf680523": {
+      "goal": "Tôi là sinh viên năm 2, đã biết Python cơ bản và muốn trở thành Machine Learning Engineer trong 12 tháng.",
+      "status": "completed",
+      "plan_source": "deterministic_fallback",
+      "plan": [
+        {
+          "task_id": "task-1",
+          "objective": "Nền tảng lập trình Python",
+          "query": "Python Programming",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0801",
+            "CRS-0605"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-2",
+          "objective": "Machine Learning cốt lõi",
+          "query": "Machine Learning",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0659",
+            "CRS-0496"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-3",
+          "objective": "Triển khai mô hình và MLOps",
+          "query": "MLOps Machine Learning Operations",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0658",
+            "CRS-0245"
+          ],
+          "error": ""
+        }
+      ],
+      "observations": [
+        {
+          "task_id": "task-1",
+          "courses": [
+            {
+              "course_id": "CRS-0801",
+              "title": "Programming for Everybody (Getting Started with Python)",
+              "organization": "University of Michigan",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.8,
+              "reviews": 224700,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/python",
+              "enrolled": 2977587,
+              "skills": [
+                "Python Syntax And Semantics",
+                "Basic Programming Language",
+                "Computer Programming",
+                "Python Programming"
+              ],
+              "summary": "Install Python and write your first program Describe the basics of the Python programming language Use variables to store, retrieve and calculate information Utilize core programming tools such as functions and loops",
+              "description": "This course aims to teach everyone the basics of programming computers using Python. We cover the basics of how one constructs a program from a series of simple instructions in Python.  The course has no pre-requisites and avoids all but the simplest mathematics. Anyone with moderate computer experience should be able to master the materials in thi",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0605",
+              "title": "Introduction to Python Programming",
+              "organization": "University of Pennsylvania",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.7,
+              "reviews": 356,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/python-programming-intro",
+              "enrolled": 7846,
+              "skills": [
+                "Python Tools",
+                "Python Syntax And Semantics",
+                "Programming Principles",
+                "Python Programming",
+                "Computer Programming"
+              ],
+              "summary": "Understand what public relations is and the value it brings to your brand or organization. Apply tenets of public relations theory to your business or organization or to your own personal brand. Produce professional public relations materials such as press releases, social media content, and influencer lists for your professional portfolio. Manage your brand’s reputation and prepare a proactive crisis communication plan for your business or organization.",
+              "description": "This specialization is ideal for learners interested in how to practice public relations and branding communication. You will learn how to use different tools to manage your company’s reputation. You will learn about different forms of media, how to work with journalists, and how to plan strategic communication to enhance your company. And you will",
+              "match_score": 87.9
+            }
+          ],
+          "recorded_at": "2026-07-28T05:22:16.444684+00:00"
+        },
+        {
+          "task_id": "task-2",
+          "courses": [
+            {
+              "course_id": "CRS-0659",
+              "title": "Machine Learning",
+              "organization": "University of Washington",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.6,
+              "reviews": 16000,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/specializations/machine-learning",
+              "enrolled": 201871,
+              "skills": [
+                "Data Clustering Algorithms",
+                "Machine Learning",
+                "Classification Algorithms",
+                "Decision Tree"
+              ],
+              "summary": "",
+              "description": "This Specialization from leading researchers at the University of Washington introduces you to the exciting, high-demand field of Machine Learning. Through a series of practical case studies, you will gain applied experience in major areas of Machine Learning including Prediction, Classification, Clustering, and Information Retrieval. You will lear",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0496",
+              "title": "IBM Machine Learning",
+              "organization": "IBM",
+              "certificate_type": "Professional Certificate",
+              "duration": "3 - 6 Months",
+              "rating": 4.6,
+              "reviews": 1900,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/professional-certificates/ibm-machine-learning",
+              "enrolled": 22376,
+              "skills": [
+                "Artificial Intelligence (AI)",
+                "Decision Tree",
+                "Machine Learning",
+                "Feature Engineering",
+                "Ensemble Learning",
+                "Regression Analysis",
+                "Supervised Learning",
+                "Machine Learning (ML) Algorithms"
+              ],
+              "summary": "Master the most up-to-date practical skills and knowledge machine learning experts use in their daily roles Learn how to compare and contrast different machine learning algorithms by creating recommender systems in Python Develop working knowledge of KNN, PCA, and non-negative matrix collaborative filtering Predict course ratings by training a neural network and constructing regression and classification models",
+              "description": "Prepare for a career in the field of machine learning. In this program, you’ll learn in-demand skills like AI and Machine Learning to get job-ready in less than 3 months.\nMachine Learning is the use and development of computer systems that are able to learn and adapt by using algorithms and statistical models to analyze and draw inferences from pat",
+              "match_score": 1.0
+            }
+          ],
+          "recorded_at": "2026-07-28T05:22:16.453453+00:00"
+        },
+        {
+          "task_id": "task-3",
+          "courses": [
+            {
+              "course_id": "CRS-0658",
+              "title": "MLOps | Machine Learning Operations",
+              "organization": "Duke University",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.0,
+              "reviews": 115,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/specializations/mlops-machine-learning-duke",
+              "enrolled": 5105,
+              "skills": [
+                "Data Management",
+                "Devops",
+                "MLOps",
+                "Machine Learning",
+                "Github",
+                "Python Programming",
+                "Data Analysis",
+                "Microsoft Azure"
+              ],
+              "summary": "Master Python fundamentals, MLOps principles, and data management to build and deploy ML models in production environments. Utilize Amazon Sagemaker / AWS, Azure, MLflow, and Hugging Face for end-to-end ML solutions, pipeline creation, and API development. Fine-tune and deploy Large Language Models (LLMs) and containerized models using the ONNX format with Hugging Face. Design a full MLOps pipeline with MLflow, managing projects, models, and tracking system features.",
+              "description": "This comprehensive course series is perfect for individuals with programming knowledge such as software developers, data scientists, and researchers. You'll acquire critical MLOps skills, including the use of Python and Rust, utilizing GitHub Copilot to enhance productivity, and leveraging platforms like Amazon SageMaker, Azure ML, and MLflow. You'",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0245",
+              "title": "Deploying Machine Learning Models in Production",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.8,
+              "reviews": 141300,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/learn/deploying-machine-learning-models-in-production",
+              "enrolled": 808743,
+              "skills": [
+                "TensorFlow Serving",
+                "Model Monitoring",
+                "Model Registries",
+                "Machine Learning Operations (MLOps)",
+                "Generate Data Protection Regulation (GDPR)"
+              ],
+              "summary": "Build and train deep neural networks, identify key architecture parameters, implement vectorized neural networks and deep learning to applications Train test sets, analyze variance for DL applications, use standard techniques and optimization algorithms, and build neural networks in TensorFlow Build a CNN and apply it to detection and recognition tasks, use neural style transfer to generate art, and apply algorithms to image and video data Build and train RNNs, work with NLP and Word Embeddings, and use HuggingFace tokenizers and transformer models to perform NER and Question Answering",
+              "description": "The Deep Learning Specialization is a foundational program that will help you understand the capabilities, challenges, and consequences of deep learning and prepare you to participate in the development of leading-edge AI technology. \nIn this Specialization, you will build and train neural network architectures such as Convolutional Neural Networks",
+              "match_score": 1.2
+            }
+          ],
+          "recorded_at": "2026-07-28T05:22:16.463114+00:00"
+        }
+      ],
+      "evaluations": [
+        {
+          "complete": true,
+          "unique_courses": 6,
+          "difficulty_levels": [
+            "Advanced",
+            "Beginner",
+            "Intermediate"
+          ],
+          "pending_tasks": 0,
+          "failed_tasks": 0,
+          "reason": "Đủ bằng chứng để tạo lộ trình."
+        }
+      ],
+      "replans": 0,
+      "created_at": "2026-07-28T05:22:16.432266+00:00",
+      "updated_at": "2026-07-28T05:22:16.464969+00:00"
+    },
+    "goal-0c03a6f66ae5": {
+      "goal": "Tôi muốn xây lộ trình Cybersecurity từ nền tảng đến nâng cao trong 9 tháng",
+      "status": "completed",
+      "plan_source": "llm",
+      "plan": [
+        {
+          "task_id": "task-1",
+          "objective": "Hiểu các khái niệm cơ bản về bảo mật máy tính, các mối đe dọa phổ biến và nguyên tắc phòng thủ ban đầu.",
+          "query": "Introduction to Cybersecurity",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0557",
+            "CRS-0144"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-2",
+          "objective": "Nắm vững các nguyên tắc cơ bản về mạng máy tính, giao thức và cách bảo mật mạng.",
+          "query": "Networking Fundamentals for Cybersecurity",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0501",
+            "CRS-0208"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-3",
+          "objective": "Tìm hiểu về các hệ điều hành phổ biến (Windows, Linux), cách cấu hình an toàn và quản lý quyền truy cập.",
+          "query": "Operating System Security Fundamentals",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0497",
+            "CRS-0787"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-4",
+          "objective": "Phát triển kỹ năng thực hành trong phân tích lỗ hổng, kiểm thử xâm nhập (ethical hacking) và xác định các điểm yếu hệ thống.",
+          "query": "Vulnerability Assessment and Penetration Testing",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0885",
+            "CRS-0205"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-5",
+          "objective": "Nắm vững các kỹ thuật phản ứng sự cố, điều tra pháp y kỹ thuật số và khôi phục hệ thống sau tấn công.",
+          "query": "Incident Response and Digital Forensics",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        },
+        {
+          "task_id": "task-6",
+          "objective": "Tìm hiểu về các khung pháp lý, tiêu chuẩn tuân thủ và chiến lược quản lý rủi ro trong an ninh mạng.",
+          "query": "Cybersecurity Governance Risk and Compliance",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        }
+      ],
+      "observations": [
+        {
+          "task_id": "task-1",
+          "courses": [
+            {
+              "course_id": "CRS-0557",
+              "title": "Introduction to Cybersecurity Tools & Cyber Attacks",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.7,
+              "reviews": 3400,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/introduction-cybersecurity-cyber-attacks",
+              "enrolled": 54196,
+              "skills": [
+                "Information Security (INFOSEC)",
+                "IBM New Collar",
+                "Malware",
+                "Cybersecurity",
+                "Cyber Attacks"
+              ],
+              "summary": "Summarize the main purpose of cyber security as a discipline Summarize the basics of identification and authentication in cyber security Explain the pros and cons of security through obscurity Develop a lifelong learning plan for potential careers in cyber security",
+              "description": "Introduction to Cyber Security was designed to help learners develop a deeper understanding of modern information and system protection technology and methods. The learning outcome is simple: We hope learners will develop a lifelong passion and appreciation for cyber security, which we are certain will help in future endeavors. Students, developers",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0144",
+              "title": "Certified in Cybersecurity",
+              "organization": "ISC2",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.8,
+              "reviews": 9000,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/specializations/certified-in-cybersecurity",
+              "enrolled": 19720,
+              "skills": [
+                "Cybersecurity",
+                "Network Security",
+                "security principles"
+              ],
+              "summary": "An introduction to the biology of cancer The biology behind the steps in cancer metastasis How to define risk factors for prostate cancer The stages and treatment for prostate cancer",
+              "description": "The healthcare system is a rapidly evolving field with new research leading to advancements in\nmedicine. Developed at Johns Hopkins University and led by top-ranked Hopkins faculty and\ncancer experts, this specialization on Cancer Biology focuses on the basics of cancer biology,\nhow cancer metastasis occurs, and specifically, screening guidelines f",
+              "match_score": 78.9
+            }
+          ],
+          "recorded_at": "2026-07-28T05:12:39.816883+00:00"
+        },
+        {
+          "task_id": "task-2",
+          "courses": [
+            {
+              "course_id": "CRS-0501",
+              "title": "IT Fundamentals for Cybersecurity",
+              "organization": "IBM",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.6,
+              "reviews": 19500,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/specializations/it-fundamentals-cybersecurity",
+              "enrolled": 54320,
+              "skills": [
+                "Operating System Security",
+                "database vulnerabilities",
+                "Cybersecurity",
+                "networking basics",
+                "Cyber Attacks"
+              ],
+              "summary": "",
+              "description": "There are a growing number of exciting, well-paying jobs in today’s security industry that do not require a traditional college degree.  Forbes estimates that there will be as many as 3.5 million unfilled positions in the industry worldwide by 2021! One position with a severe shortage of skills is as a junior cybersecurity analyst. \nThroughout this",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0208",
+              "title": "Cybersecurity Operations Fundamentals",
+              "organization": "Cisco Learning and Certifications",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.6,
+              "reviews": 5300,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/specializations/cbrops",
+              "enrolled": 87224,
+              "skills": [
+                "Information Security (INFOSEC)",
+                "Cyber",
+                "Network Security",
+                "Cybersecurity",
+                "Security Operations Center (SOC)"
+              ],
+              "summary": "",
+              "description": "The Cybersecurity Specialization covers the fundamental concepts underlying the construction of secure systems, from the hardware to the software to the human-computer interface, with the use of cryptography to secure interactions. These concepts are illustrated with examples drawn from modern practice, and augmented with hands-on exercises involvi",
+              "match_score": 61.4
+            }
+          ],
+          "recorded_at": "2026-07-28T05:12:39.827487+00:00"
+        },
+        {
+          "task_id": "task-3",
+          "courses": [
+            {
+              "course_id": "CRS-0497",
+              "title": "IBM Mainframe Developer",
+              "organization": "IBM",
+              "certificate_type": "Professional Certificate",
+              "duration": "3 - 6 Months",
+              "rating": 4.6,
+              "reviews": 932,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/professional-certificates/ibm-mainframe-developer",
+              "enrolled": 3063,
+              "skills": [
+                "Mainframe",
+                "z/OS",
+                "Enterprise Software",
+                "security",
+                "IBM Z",
+                "Interfaces",
+                "Computer Programming",
+                "Command-Line Interface"
+              ],
+              "summary": "",
+              "description": "Gain the job-ready skills for an entry-level mainframe programming role. Mainframe computers continue to power many mission-critical, financial, banking, and government agency systems. There are 220 billion lines of COBOL in use today. 43% of banking systems are built on COBOL, and 95% percent of ATM swipes rely on COBOL code.¹  \nCOBOL is scalable,",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0787",
+              "title": "Preparing for Google Cloud Certification: Cloud Security Engineer",
+              "organization": "Google Cloud",
+              "certificate_type": "Professional Certificate",
+              "duration": "3 - 6 Months",
+              "rating": 4.7,
+              "reviews": 48600,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/professional-certificates/google-cloud-security",
+              "enrolled": 7998,
+              "skills": [],
+              "summary": "Learn the skills needed to be successful in a cloud security engineer role Prepare for the Google Cloud Professional Cloud Security Engineer certification exam Learn about Cloud Security including managing access, defining organizational structure/ policies, configuring network security, and analyzing logs.",
+              "description": "87% of Google Cloud certified users feel more confident in their cloud skills*. This program provides the skills you need to advance your career as a security engineer and provides training to support your preparation for the industry-recognized Google Cloud Professional Cloud Security EngineerOpens in a new tab certification. \nYou'll also have the",
+              "match_score": 76.4
+            }
+          ],
+          "recorded_at": "2026-07-28T05:12:39.837463+00:00"
+        },
+        {
+          "task_id": "task-4",
+          "courses": [
+            {
+              "course_id": "CRS-0885",
+              "title": "Software Testing and Automation",
+              "organization": "University of Minnesota",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.3,
+              "reviews": 763,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/specializations/software-testing-automation",
+              "enrolled": 53838,
+              "skills": [
+                "Black-box Testing Techniques",
+                "White-box Testing Techniques",
+                "Unit Testing",
+                "Static Analysis",
+                "Testing Automation"
+              ],
+              "summary": "Distinguish between verification and validation describing the key differences between them. Write automated functional tests for both front-end and back-end code Measure the fault-finding effectiveness of a functional test suite using mutation testing. Defend program correctness through the use of formal methods, specifically proof obligations and model checking.",
+              "description": "This Specialization is intented for beginning to intermediate software developers seeking to develop knowledge and skill in implementing testing techniques and tools in the development of their projects. Through four courses, you will cover black-box and white-box testing, automated testing, web & mobile testing, and formal testing theory and techn",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0205",
+              "title": "Cybersecurity",
+              "organization": "University of Maryland, College Park",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.5,
+              "reviews": 205,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/specializations/cyber-security",
+              "enrolled": 1806,
+              "skills": [
+                "Software Testing",
+                "Cryptography",
+                "Usability",
+                "Penetration Test"
+              ],
+              "summary": "Explain how Dialogflow can be used in Contact Center applications. Implement a virtual agent using Dialogflow ES, including reading and writing from Firestore using Cloud Functions and using tools for troubleshooting. Manage virtual agent environments and identify key aspects such as security and compliance in the context of contact centers. Analyze audio recordings using the Speech Analytics Framework (SAF) and recognize use cases where Agent Assist adds value.",
+              "description": "In this series, learn how to design customer conversations using Contact Center\nArtificial Intelligence (CCAI). You’ll use Dialogflow ES to create virtual agents and test\nthem using the simulator. Learn to add functionality to access data from external\nsystems, making virtual agents conversationally dynamic. You'll be introduced to testing\nmethods,",
+              "match_score": 98.0
+            }
+          ],
+          "recorded_at": "2026-07-28T05:12:39.863479+00:00"
+        },
+        {
+          "task_id": "task-5",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:12:39.869400+00:00"
+        },
+        {
+          "task_id": "task-6",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:12:39.878040+00:00"
+        }
+      ],
+      "evaluations": [
+        {
+          "complete": true,
+          "unique_courses": 8,
+          "difficulty_levels": [
+            "Beginner",
+            "Intermediate"
+          ],
+          "pending_tasks": 0,
+          "failed_tasks": 2,
+          "reason": "Đủ bằng chứng để tạo lộ trình."
+        }
+      ],
+      "replans": 0,
+      "created_at": "2026-07-28T05:12:39.805234+00:00",
+      "updated_at": "2026-07-28T05:12:39.882562+00:00"
+    },
+    "goal-062ca4823646": {
+      "goal": "Tôi muốn xây lộ trình Data Science từ Python đến Machine Learning nâng cao.",
+      "status": "completed",
+      "plan_source": "llm",
+      "plan": [
+        {
+          "task_id": "task-1",
+          "objective": "Nắm vững kiến thức cơ bản về Python và các thư viện cần thiết cho Data Science.",
+          "query": "Python for Data Science",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0830",
+            "CRS-0226"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-2",
+          "objective": "Hiểu và thực hành các kỹ thuật xử lý dữ liệu với Python.",
+          "query": "Data manipulation Python Pandas NumPy",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0830",
+            "CRS-0484"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-3",
+          "objective": "Học cách trực quan hóa dữ liệu và khám phá insight từ các bộ dữ liệu.",
+          "query": "Data visualization Python Matplotlib Seaborn",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0235",
+            "CRS-0068"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-4",
+          "objective": "Nắm vững các thuật toán Machine Learning cơ bản và bắt đầu xây dựng mô hình.",
+          "query": "Introduction to Machine Learning Python Scikit-learn",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0669",
+            "CRS-0496"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-5",
+          "objective": "Tìm hiểu và áp dụng các mô hình Machine Learning nâng cao, bao gồm học sâu.",
+          "query": "Advanced Machine Learning Deep Learning TensorFlow Keras PyTorch",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0245",
+            "CRS-0662"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-6",
+          "objective": "Thực hành xây dựng và triển khai các dự án Data Science hoàn chỉnh.",
+          "query": "Data Science Capstone Projects Machine Learning Deployment MLOps",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0658",
+            "CRS-0662"
+          ],
+          "error": ""
+        }
+      ],
+      "observations": [
+        {
+          "task_id": "task-1",
+          "courses": [
+            {
+              "course_id": "CRS-0830",
+              "title": "Python for Data Science, AI & Development",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.6,
+              "reviews": 33800,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/python-for-applied-data-science-ai",
+              "enrolled": 671781,
+              "skills": [
+                "Data Science",
+                "Python Programming",
+                "Data Analysis",
+                "Pandas",
+                "Numpy"
+              ],
+              "summary": "Describe Python Basics including Data Types, Expressions, Variables, and Data Structures. Apply Python programming logic using Branching, Loops, Functions, Objects & Classes. Demonstrate proficiency in using Python libraries such as Pandas, Numpy, and Beautiful Soup. Access web data using APIs and web scraping from Python in Jupyter Notebooks.",
+              "description": "Kickstart your learning of Python with this beginner-friendly self-paced course taught by an expert. Python is one of the most popular languages in the programming and data science world and demand for individuals who have the ability to apply Python has never been higher.  \nThis introduction to Python course will take you from zero to programming ",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0226",
+              "title": "Data Science Fundamentals with Python and SQL",
+              "organization": "IBM",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.5,
+              "reviews": 2900,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/specializations/data-science-fundamentals-python-sql",
+              "enrolled": 58550,
+              "skills": [
+                "Probability And Statistics",
+                "Regression Analysis",
+                "Data Visualization (DataViz)",
+                "Statistical Hypothesis Testing",
+                "Basic Descriptive Statistics",
+                "Data Science",
+                "Python Programming",
+                "Data Analysis"
+              ],
+              "summary": "",
+              "description": "The Data Mining Specialization teaches data mining techniques for both structured data which conform to a clearly defined schema, and unstructured data which exist in the form of natural language text. Specific course topics include pattern discovery, clustering, text retrieval, text mining and analytics, and data visualization. The Capstone projec",
+              "match_score": 90.5
+            }
+          ],
+          "recorded_at": "2026-07-28T05:24:44.009080+00:00"
+        },
+        {
+          "task_id": "task-2",
+          "courses": [
+            {
+              "course_id": "CRS-0830",
+              "title": "Python for Data Science, AI & Development",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.6,
+              "reviews": 33800,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/python-for-applied-data-science-ai",
+              "enrolled": 671781,
+              "skills": [
+                "Data Science",
+                "Python Programming",
+                "Data Analysis",
+                "Pandas",
+                "Numpy"
+              ],
+              "summary": "Describe Python Basics including Data Types, Expressions, Variables, and Data Structures. Apply Python programming logic using Branching, Loops, Functions, Objects & Classes. Demonstrate proficiency in using Python libraries such as Pandas, Numpy, and Beautiful Soup. Access web data using APIs and web scraping from Python in Jupyter Notebooks.",
+              "description": "Kickstart your learning of Python with this beginner-friendly self-paced course taught by an expert. Python is one of the most popular languages in the programming and data science world and demand for individuals who have the ability to apply Python has never been higher.  \nThis introduction to Python course will take you from zero to programming ",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0484",
+              "title": "IBM Data Analyst",
+              "organization": "IBM",
+              "certificate_type": "Professional Certificate",
+              "duration": "3 - 6 Months",
+              "rating": 4.6,
+              "reviews": 70900,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/professional-certificates/ibm-data-analyst",
+              "enrolled": 173574,
+              "skills": [
+                "Data Science",
+                "Spreadsheet",
+                "Microsoft Excel",
+                "Python Programming",
+                "Data Analysis",
+                "Pandas",
+                "Numpy",
+                "Data Visualization (DataViz)"
+              ],
+              "summary": "Master the most up-to-date practical skills and tools that data analysts use in their daily roles Learn how to visualize data and present findings using various charts in Excel spreadsheets and BI tools like IBM Cognos Analytics & Tableau Develop working knowledge of Python language for analyzing data using Python libraries like Pandas and Numpy, and invoke APIs and Web Services Gain technical experience through hands on labs and projects and build a portfolio to showcase your work",
+              "description": "Prepare for a career in the high-growth field of data analytics. In this program, you’ll learn in-demand skills like Python, Excel, and SQL to get job-ready in as little as 4 months. No prior experience or degree needed.\nData analysis is the process of collecting, storing, modeling, and analyzing data that can inform executive decision-making, and ",
+              "match_score": 87.5
+            }
+          ],
+          "recorded_at": "2026-07-28T05:24:44.034013+00:00"
+        },
+        {
+          "task_id": "task-3",
+          "courses": [
+            {
+              "course_id": "CRS-0235",
+              "title": "Data Visualization with Python",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.6,
+              "reviews": 16200,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/learn/python-for-data-visualization",
+              "enrolled": 320613,
+              "skills": [
+                "Dashboards and Charts",
+                "dash",
+                "Python Programming",
+                "Matplotlib",
+                "Data Visualization (DataViz)"
+              ],
+              "summary": "Play with 50 algorithmic puzzles on your smartphone to develop your algorithmic intuition!  Apply algorithmic techniques (greedy algorithms, binary search, dynamic programming, etc.) and data structures (stacks, queues, trees, graphs, etc.) to solve 100 programming challenges that often appear at interviews at high-tech companies. Get an instant feedback on whether your solution is correct. Apply the newly learned algorithms to solve real-world challenges: navigating in a Big Network  or assembling a genome of a deadly pathogen from millions of short substrings of its DNA. Learn exactly the same material as undergraduate students in “Algorithms 101” at top universities and more! We are excited that students from various parts of the world are now studying our online materials in the Algorithms 101 classes at their universities. Here is a quote from the website of Professor Sauleh EetemadiOpens in a new tab from Iran University of Science and Technology: “After examining syllabus and course material from top universities including StanfordOpens in a new tab, PrincetonOpens in a new tab and MITOpens in a new tab we have chosen to follow the Data Structures and Algorithms SpecializationOpens in a new tab from UCSD...due to excellent course material and its practical approach.” If you decide to venture beyond Algorithms 101, try to solve more complex programming challenges (flows in networks, linear programming, streaming algorithms, etc.) and complete an equivalent of a graduate course in algorithms!",
+              "description": "Computer science legend Donald Knuth once said “I don’t understand things unless I try to program them.” We also believe that the best way to learn an algorithm is to program it. However, many excellent books and online courses on algorithms, that excel in introducing algorithmic ideas, have not yet succeeded in teaching you how to implement algori",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0068",
+              "title": "Applied Data Science with Python",
+              "organization": "University of Michigan",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.7,
+              "reviews": 6800,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/specializations/data-science-python",
+              "enrolled": 144609,
+              "skills": [
+                "Text Mining",
+                "Python Programming",
+                "Pandas",
+                "Matplotlib"
+              ],
+              "summary": "Demonstrate proficiency in data science and machine learning techniques using a real-world data set and prepare a report for stakeholders Apply your skills to perform data collection, data wrangling, exploratory data analysis, data visualization model development, and model evaluation Write Python code to create machine learning models including support vector machines, decision tree classifiers, and k-nearest neighbors Evaluate the results of machine learning models for predictive analysis, compare their strengths and weaknesses and identify the optimal model",
+              "description": "This is the final course in the IBM Data Science Professional Certificate as well as the Applied Data Science with Python Specialization. This capstone project course will give you the chance to practice the work that data scientists do in real life when working with datasets.  \nIn this course you will assume the role of a Data Scientist working fo",
+              "match_score": 69.3
+            }
+          ],
+          "recorded_at": "2026-07-28T05:24:44.050528+00:00"
+        },
+        {
+          "task_id": "task-4",
+          "courses": [
+            {
+              "course_id": "CRS-0669",
+              "title": "Machine Learning with Python",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.7,
+              "reviews": 14700,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/learn/machine-learning-with-python",
+              "enrolled": 376933,
+              "skills": [
+                "SciPy and scikit-learn",
+                "Machine Learning",
+                "regression",
+                "classification",
+                "Hierarchical Clustering"
+              ],
+              "summary": "Describe the various types of Machine Learning algorithms and when to use them Compare and contrast linear classification methods including multiclass prediction, support vector machines, and logistic regression Write Python code that implements various classification techniques including K-Nearest neighbors (KNN), decision trees, and regression trees Evaluate the results from simple linear, non-linear, and multiple regression on a data set using evaluation metrics",
+              "description": "Get ready to dive into the world of Machine Learning (ML) by using Python! This course is for you whether you want to advance your Data Science career or get started in Machine Learning and Deep Learning.  \nThis course will begin with a gentle introduction to Machine Learning and what it is, with topics like supervised vs unsupervised learning, lin",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0496",
+              "title": "IBM Machine Learning",
+              "organization": "IBM",
+              "certificate_type": "Professional Certificate",
+              "duration": "3 - 6 Months",
+              "rating": 4.6,
+              "reviews": 1900,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/professional-certificates/ibm-machine-learning",
+              "enrolled": 22376,
+              "skills": [
+                "Artificial Intelligence (AI)",
+                "Decision Tree",
+                "Machine Learning",
+                "Feature Engineering",
+                "Ensemble Learning",
+                "Regression Analysis",
+                "Supervised Learning",
+                "Machine Learning (ML) Algorithms"
+              ],
+              "summary": "Master the most up-to-date practical skills and knowledge machine learning experts use in their daily roles Learn how to compare and contrast different machine learning algorithms by creating recommender systems in Python Develop working knowledge of KNN, PCA, and non-negative matrix collaborative filtering Predict course ratings by training a neural network and constructing regression and classification models",
+              "description": "Prepare for a career in the field of machine learning. In this program, you’ll learn in-demand skills like AI and Machine Learning to get job-ready in less than 3 months.\nMachine Learning is the use and development of computer systems that are able to learn and adapt by using algorithms and statistical models to analyze and draw inferences from pat",
+              "match_score": 70.9
+            }
+          ],
+          "recorded_at": "2026-07-28T05:24:44.071765+00:00"
+        },
+        {
+          "task_id": "task-5",
+          "courses": [
+            {
+              "course_id": "CRS-0245",
+              "title": "Deploying Machine Learning Models in Production",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.8,
+              "reviews": 141300,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/learn/deploying-machine-learning-models-in-production",
+              "enrolled": 808743,
+              "skills": [
+                "TensorFlow Serving",
+                "Model Monitoring",
+                "Model Registries",
+                "Machine Learning Operations (MLOps)",
+                "Generate Data Protection Regulation (GDPR)"
+              ],
+              "summary": "Build and train deep neural networks, identify key architecture parameters, implement vectorized neural networks and deep learning to applications Train test sets, analyze variance for DL applications, use standard techniques and optimization algorithms, and build neural networks in TensorFlow Build a CNN and apply it to detection and recognition tasks, use neural style transfer to generate art, and apply algorithms to image and video data Build and train RNNs, work with NLP and Word Embeddings, and use HuggingFace tokenizers and transformer models to perform NER and Question Answering",
+              "description": "The Deep Learning Specialization is a foundational program that will help you understand the capabilities, challenges, and consequences of deep learning and prepare you to participate in the development of leading-edge AI technology. \nIn this Specialization, you will build and train neural network architectures such as Convolutional Neural Networks",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0662",
+              "title": "Machine Learning Engineering for Production (MLOps)",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.7,
+              "reviews": 3300,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/specializations/machine-learning-engineering-for-production-mlops",
+              "enrolled": 60425,
+              "skills": [
+                "Managing Machine Learning Production Systems",
+                "Deployment Pipelines",
+                "Model Pipelines",
+                "Data Pipelines",
+                "Machine Learning Engineering for Production"
+              ],
+              "summary": "Design an ML production system end-to-end: project scoping, data needs, modeling strategies, and deployment requirements. Establish a model baseline, address concept drift, and prototype how to develop, deploy, and continuously improve a productionized ML application. Build data pipelines by gathering, cleaning, and validating datasets. Establish data lifecycle by using data lineage and provenance metadata tools. Apply best practices and progressive delivery techniques to maintain and monitor a continuously operating production system.",
+              "description": "Understanding machine learning and deep learning concepts is essential, but if you’re looking to build an effective AI career, you need production engineering capabilities as well. \nEffectively deploying machine learning models requires competencies more commonly found in technical fields such as software engineering and DevOps. Machine learning en",
+              "match_score": 76.0
+            }
+          ],
+          "recorded_at": "2026-07-28T05:24:44.086917+00:00"
+        },
+        {
+          "task_id": "task-6",
+          "courses": [
+            {
+              "course_id": "CRS-0658",
+              "title": "MLOps | Machine Learning Operations",
+              "organization": "Duke University",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.0,
+              "reviews": 115,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/specializations/mlops-machine-learning-duke",
+              "enrolled": 5105,
+              "skills": [
+                "Data Management",
+                "Devops",
+                "MLOps",
+                "Machine Learning",
+                "Github",
+                "Python Programming",
+                "Data Analysis",
+                "Microsoft Azure"
+              ],
+              "summary": "Master Python fundamentals, MLOps principles, and data management to build and deploy ML models in production environments. Utilize Amazon Sagemaker / AWS, Azure, MLflow, and Hugging Face for end-to-end ML solutions, pipeline creation, and API development. Fine-tune and deploy Large Language Models (LLMs) and containerized models using the ONNX format with Hugging Face. Design a full MLOps pipeline with MLflow, managing projects, models, and tracking system features.",
+              "description": "This comprehensive course series is perfect for individuals with programming knowledge such as software developers, data scientists, and researchers. You'll acquire critical MLOps skills, including the use of Python and Rust, utilizing GitHub Copilot to enhance productivity, and leveraging platforms like Amazon SageMaker, Azure ML, and MLflow. You'",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0662",
+              "title": "Machine Learning Engineering for Production (MLOps)",
+              "organization": "DeepLearning.AI",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.7,
+              "reviews": 3300,
+              "difficulty": "Advanced",
+              "url": "https://www.coursera.org/specializations/machine-learning-engineering-for-production-mlops",
+              "enrolled": 60425,
+              "skills": [
+                "Managing Machine Learning Production Systems",
+                "Deployment Pipelines",
+                "Model Pipelines",
+                "Data Pipelines",
+                "Machine Learning Engineering for Production"
+              ],
+              "summary": "Design an ML production system end-to-end: project scoping, data needs, modeling strategies, and deployment requirements. Establish a model baseline, address concept drift, and prototype how to develop, deploy, and continuously improve a productionized ML application. Build data pipelines by gathering, cleaning, and validating datasets. Establish data lifecycle by using data lineage and provenance metadata tools. Apply best practices and progressive delivery techniques to maintain and monitor a continuously operating production system.",
+              "description": "Understanding machine learning and deep learning concepts is essential, but if you’re looking to build an effective AI career, you need production engineering capabilities as well. \nEffectively deploying machine learning models requires competencies more commonly found in technical fields such as software engineering and DevOps. Machine learning en",
+              "match_score": 99.6
+            }
+          ],
+          "recorded_at": "2026-07-28T05:24:44.107038+00:00"
+        }
+      ],
+      "evaluations": [
+        {
+          "complete": true,
+          "unique_courses": 10,
+          "difficulty_levels": [
+            "Advanced",
+            "Beginner",
+            "Intermediate"
+          ],
+          "pending_tasks": 0,
+          "failed_tasks": 0,
+          "reason": "Đủ bằng chứng để tạo lộ trình."
+        },
+        {
+          "complete": true,
+          "unique_courses": 10,
+          "difficulty_levels": [
+            "Advanced",
+            "Beginner",
+            "Intermediate"
+          ],
+          "pending_tasks": 0,
+          "failed_tasks": 0,
+          "reason": "Đủ bằng chứng để tạo lộ trình."
+        },
+        {
+          "complete": true,
+          "unique_courses": 10,
+          "difficulty_levels": [
+            "Advanced",
+            "Beginner",
+            "Intermediate"
+          ],
+          "pending_tasks": 0,
+          "failed_tasks": 0,
+          "reason": "Đủ bằng chứng để tạo lộ trình."
+        }
+      ],
+      "replans": 0,
+      "created_at": "2026-07-28T05:24:43.981704+00:00",
+      "updated_at": "2026-07-28T05:31:00.656255+00:00"
+    },
+    "goal-ccc853acd70b": {
+      "goal": "Tôi học ngành Kinh tế và muốn chuyển sang Data Analyst từ con số 0.",
+      "status": "completed",
+      "plan_source": "deterministic_fallback",
+      "plan": [
+        {
+          "task_id": "task-1",
+          "objective": "Nền tảng bảng tính và dữ liệu",
+          "query": "Excel Data Analysis",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0309",
+            "CRS-0780"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-2",
+          "objective": "Truy vấn dữ liệu",
+          "query": "SQL Data Analysis",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0853",
+            "CRS-0226"
+          ],
+          "error": ""
+        },
+        {
+          "task_id": "task-3",
+          "objective": "Phân tích và trực quan hóa",
+          "query": "Data Analytics Visualization",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "completed",
+          "attempts": 1,
+          "course_ids": [
+            "CRS-0314",
+            "CRS-0218"
+          ],
+          "error": ""
+        }
+      ],
+      "observations": [
+        {
+          "task_id": "task-1",
+          "courses": [
+            {
+              "course_id": "CRS-0309",
+              "title": "Excel Basics for Data Analysis",
+              "organization": "IBM",
+              "certificate_type": "Course",
+              "duration": "1 - 3 Months",
+              "rating": 4.7,
+              "reviews": 3600,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/excel-basics-data-analysis-ibm",
+              "enrolled": 57089,
+              "skills": [
+                "Data Science",
+                "Spreadsheet",
+                "Microsoft Excel",
+                "Data Analysis",
+                "Pivot Table"
+              ],
+              "summary": "In this specialization, you'll learn a variety of Excel tools, techniques, and functions, which you'll apply to real-world, \"open-ended\" projects.",
+              "description": "This Specialization is for learners wishing to learn Microsoft Excel from beginner level to expert level.  The first two courses will teach learners the basics of Excel through the use of dozens of educational screencasts and a series of quizzes and in-application assignments.  Finally, in Part 3 (Projects), learners will complete several \"real wor",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0780",
+              "title": "Preparing  Data for Analysis with Microsoft Excel",
+              "organization": "Microsoft",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.7,
+              "reviews": 554,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/preparing-data-for-analysis-with-microsoft-excel",
+              "enrolled": 41610,
+              "skills": [
+                "Microsoft Excel",
+                "formulas and functions",
+                "Data Analysis",
+                "power bi",
+                "Preparing Data"
+              ],
+              "summary": "",
+              "description": "This course forms part of the Microsoft Power BI Analyst Professional Certificate. This Professional Certificate consists of a series of courses that offers a good starting point for a career in data analysis using Microsoft Power BI.\nNo prior skills are needed to be successful in this course.\n\nIn this course, you’ll learn how to make use of Excel ",
+              "match_score": 95.7
+            }
+          ],
+          "recorded_at": "2026-07-28T05:31:52.063765+00:00"
+        },
+        {
+          "task_id": "task-2",
+          "courses": [
+            {
+              "course_id": "CRS-0853",
+              "title": "SQL for Data Science",
+              "organization": "University of California, Davis",
+              "certificate_type": "Course",
+              "duration": "1 - 4 Weeks",
+              "rating": 4.6,
+              "reviews": 15600,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/learn/sql-for-data-science",
+              "enrolled": 562911,
+              "skills": [
+                "Data Science",
+                "Data Analysis",
+                "Sqlite",
+                "SQL"
+              ],
+              "summary": "Identify a subset of data needed from a column or set of columns and write a SQL query to limit to those results. Use SQL commands to filter, sort, and summarize data. Create an analysis table from multiple queries using the UNION operator. Manipulate strings, dates, & numeric data using functions to integrate data from different sources into fields with the correct format for analysis.",
+              "description": "As data collection has increased exponentially, so has the need for people skilled at using and interacting with data; to be able to think critically, and provide insights to make better decisions and optimize their businesses. This is a data scientist, “part mathematician, part computer scientist, and part trend spotter” (SAS Institute, Inc.). Acc",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0226",
+              "title": "Data Science Fundamentals with Python and SQL",
+              "organization": "IBM",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.5,
+              "reviews": 2900,
+              "difficulty": "Beginner",
+              "url": "https://www.coursera.org/specializations/data-science-fundamentals-python-sql",
+              "enrolled": 58550,
+              "skills": [
+                "Probability And Statistics",
+                "Regression Analysis",
+                "Data Visualization (DataViz)",
+                "Statistical Hypothesis Testing",
+                "Basic Descriptive Statistics",
+                "Data Science",
+                "Python Programming",
+                "Data Analysis"
+              ],
+              "summary": "",
+              "description": "The Data Mining Specialization teaches data mining techniques for both structured data which conform to a clearly defined schema, and unstructured data which exist in the form of natural language text. Specific course topics include pattern discovery, clustering, text retrieval, text mining and analytics, and data visualization. The Capstone projec",
+              "match_score": 96.5
+            }
+          ],
+          "recorded_at": "2026-07-28T05:31:52.127369+00:00"
+        },
+        {
+          "task_id": "task-3",
+          "courses": [
+            {
+              "course_id": "CRS-0314",
+              "title": "Excel Skills for Data Analytics and Visualization",
+              "organization": "Macquarie University",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.8,
+              "reviews": 3500,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/specializations/excel-data-analytics-visualization",
+              "enrolled": 145303,
+              "skills": [
+                "Data Analysis",
+                "Microsoft Excel",
+                "Data Visualization (DataViz)"
+              ],
+              "summary": "Use Excel tools and functions to clean and prepare data for analysis. Use Named Ranges and Tables to automate your analysis. Understand the different types of data in Excel and use appropriate functions to work with them. Use logical and lookup functions to transform, link and categorise data.",
+              "description": "As data becomes the modern currency, so the ability to analyse the data quickly and accurately has become of paramount importance. Excel with its extraordinarily broad range of features and capabilities is one of the most widely used programs for doing this. In the first course of our Excel Skills for Data Analysis and Visualization Specialization,",
+              "match_score": 100.0
+            },
+            {
+              "course_id": "CRS-0218",
+              "title": "Data Analytics in the Public Sector with R",
+              "organization": "University of Michigan",
+              "certificate_type": "Specialization",
+              "duration": "3 - 6 Months",
+              "rating": 4.7,
+              "reviews": 17300,
+              "difficulty": "Intermediate",
+              "url": "https://www.coursera.org/specializations/data-analytics-in-the-public-sector-with-r",
+              "enrolled": 377468,
+              "skills": [
+                "Data Analysis",
+                "Ggplot2",
+                "Data Visualization (DataViz)",
+                "Rstudio",
+                "Public Policy"
+              ],
+              "summary": "Develop Python code for cleaning and preparing data for analysis - including handling missing values, formatting, normalizing, and binning data Perform exploratory data analysis and apply analytical techniques to real-word datasets using libraries such as Pandas, Numpy and Scipy Manipulate data using dataframes, summarize data, understand data distribution, perform correlation and create data pipelines Build and evaluate regression models using machine learning scikit-learn library and use them for prediction and decision making",
+              "description": "Analyzing data with Python is an essential skill for Data Scientists and Data Analysts. This course will take you from the basics of data analysis with Python to building and evaluating data models.  \nTopics covered include:  \n- collecting and importing data \n- cleaning, preparing & formatting data \n- data frame manipulation \n- summarizing data \n- ",
+              "match_score": 77.1
+            }
+          ],
+          "recorded_at": "2026-07-28T05:31:52.161388+00:00"
+        }
+      ],
+      "evaluations": [
+        {
+          "complete": true,
+          "unique_courses": 6,
+          "difficulty_levels": [
+            "Beginner",
+            "Intermediate"
+          ],
+          "pending_tasks": 0,
+          "failed_tasks": 0,
+          "reason": "Đủ bằng chứng để tạo lộ trình."
+        }
+      ],
+      "replans": 0,
+      "created_at": "2026-07-28T05:31:52.013977+00:00",
+      "updated_at": "2026-07-28T05:31:52.176949+00:00"
+    },
+    "goal-443661babd3f": {
+      "goal": "Tôi hiện tại đã tốt nghiệp ngành CNTT nhưng hiện tại vẫn muốn học tiếp CNTT thì sao ?",
+      "status": "partial",
+      "plan_source": "deterministic_fallback",
+      "plan": [
+        {
+          "task_id": "task-1",
+          "objective": "Khởi đầu phù hợp",
+          "query": "Tôi hiện tại đã tốt nghiệp ngành CNTT nhưng hiện tại vẫn muốn học tiếp CNTT thì sao ?",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        },
+        {
+          "task_id": "task-2",
+          "objective": "Kiến thức cốt lõi",
+          "query": "Tôi hiện tại đã tốt nghiệp ngành CNTT nhưng hiện tại vẫn muốn học tiếp CNTT thì sao ?",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        },
+        {
+          "task_id": "task-3",
+          "objective": "Chuyên sâu",
+          "query": "Tôi hiện tại đã tốt nghiệp ngành CNTT nhưng hiện tại vẫn muốn học tiếp CNTT thì sao ?",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        },
+        {
+          "task_id": "task-4",
+          "objective": "Nới bộ lọc để bù khoảng trống trong lộ trình",
+          "query": "Tôi hiện tại đã tốt nghiệp ngành CNTT nhưng hiện tại vẫn muốn học tiếp CNTT thì sao ?",
+          "difficulty": "",
+          "sort_by": "relevance",
+          "max_results": 3,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        }
+      ],
+      "observations": [
+        {
+          "task_id": "task-1",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:33:11.629715+00:00"
+        },
+        {
+          "task_id": "task-2",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:33:11.662119+00:00"
+        },
+        {
+          "task_id": "task-3",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:33:11.688807+00:00"
+        },
+        {
+          "task_id": "task-4",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:33:11.717689+00:00"
+        }
+      ],
+      "evaluations": [
+        {
+          "complete": false,
+          "unique_courses": 0,
+          "difficulty_levels": [],
+          "pending_tasks": 0,
+          "failed_tasks": 3,
+          "reason": "Cần tiếp tục hoặc nới bộ lọc để đủ khóa học có căn cứ."
+        },
+        {
+          "complete": false,
+          "unique_courses": 0,
+          "difficulty_levels": [],
+          "pending_tasks": 0,
+          "failed_tasks": 4,
+          "reason": "Cần tiếp tục hoặc nới bộ lọc để đủ khóa học có căn cứ."
+        }
+      ],
+      "replans": 1,
+      "created_at": "2026-07-28T05:33:11.586821+00:00",
+      "updated_at": "2026-07-28T05:33:11.732145+00:00"
+    },
+    "goal-7a7c3da6842d": {
+      "goal": "Tôi muốn xem khóa học mới nhất.",
+      "status": "partial",
+      "plan_source": "deterministic_fallback",
+      "plan": [
+        {
+          "task_id": "task-1",
+          "objective": "Khởi đầu phù hợp",
+          "query": "Tôi muốn xem khóa học mới nhất.",
+          "difficulty": "Beginner",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        },
+        {
+          "task_id": "task-2",
+          "objective": "Kiến thức cốt lõi",
+          "query": "Tôi muốn xem khóa học mới nhất.",
+          "difficulty": "Intermediate",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        },
+        {
+          "task_id": "task-3",
+          "objective": "Chuyên sâu",
+          "query": "Tôi muốn xem khóa học mới nhất.",
+          "difficulty": "Advanced",
+          "sort_by": "relevance",
+          "max_results": 2,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        },
+        {
+          "task_id": "task-4",
+          "objective": "Nới bộ lọc để bù khoảng trống trong lộ trình",
+          "query": "Tôi muốn xem khóa học mới nhất.",
+          "difficulty": "",
+          "sort_by": "relevance",
+          "max_results": 3,
+          "status": "failed",
+          "attempts": 1,
+          "course_ids": [],
+          "error": "Không tìm thấy khóa phù hợp."
+        }
+      ],
+      "observations": [
+        {
+          "task_id": "task-1",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:40:36.783496+00:00"
+        },
+        {
+          "task_id": "task-2",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:40:36.808280+00:00"
+        },
+        {
+          "task_id": "task-3",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:40:36.834432+00:00"
+        },
+        {
+          "task_id": "task-4",
+          "courses": [],
+          "recorded_at": "2026-07-28T05:40:36.855881+00:00"
+        }
+      ],
+      "evaluations": [
+        {
+          "complete": false,
+          "unique_courses": 0,
+          "difficulty_levels": [],
+          "pending_tasks": 0,
+          "failed_tasks": 3,
+          "reason": "Cần tiếp tục hoặc nới bộ lọc để đủ khóa học có căn cứ."
+        },
+        {
+          "complete": false,
+          "unique_courses": 0,
+          "difficulty_levels": [],
+          "pending_tasks": 0,
+          "failed_tasks": 4,
+          "reason": "Cần tiếp tục hoặc nới bộ lọc để đủ khóa học có căn cứ."
+        }
+      ],
+      "replans": 1,
+      "created_at": "2026-07-28T05:40:36.755374+00:00",
+      "updated_at": "2026-07-28T05:40:36.869293+00:00"
+    }
+  }
+}
