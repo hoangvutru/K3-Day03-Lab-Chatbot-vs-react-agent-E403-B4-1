@@ -30,6 +30,7 @@ sys.path.insert(0, str(SRC_DIR))
 
 from app import CourseReactiveAgent
 from providers import get_llm_provider
+from security import assess_prompt, unsafe_model_output
 from tools import get_course_details, search_courses
 
 
@@ -243,6 +244,8 @@ class AutonomousCourseAgent:
                 or len(query) > 160
                 or difficulty not in ALLOWED_DIFFICULTIES
                 or sort_by not in ALLOWED_SORTS
+                or assess_prompt(objective).blocked
+                or assess_prompt(query).blocked
             ):
                 return None
             result.append(PlanTask(
@@ -267,6 +270,8 @@ class AutonomousCourseAgent:
                 "rating hoặc URL. Bắt đầu từ nền tảng rồi mới nâng cao."
             )
             raw = self.planner_provider.generate(goal, system_prompt=system_prompt)
+            if unsafe_model_output(raw):
+                return self._fallback_plan(goal), "deterministic_fallback"
             planned = self._parse_llm_plan(raw)
             if planned:
                 return planned, "llm"

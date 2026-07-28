@@ -16,6 +16,9 @@ User → Thought → Action (Tool) → Observation → Final Answer
 - So sánh hai khóa học.
 - Trả về đánh giá, thời lượng, kỹ năng và URL có trong dataset.
 - Chống prompt injection liên quan đến API key, `.env` và thay đổi dataset.
+- Guardrail nhiều lớp cho direct/indirect injection, role spoofing, payload mã hóa,
+  tool/schema injection, memory poisoning và resource abuse. Xem
+  [mô hình phòng thủ](docs/PROMPT_INJECTION_GUARDRAILS.md).
 - Chạy offline không cần API key đối với toàn bộ chức năng Reactive Agent.
 - Khi có API key, LLM thực hiện hai lượt thật: chọn Action rồi tổng hợp Final
   Answer từ Observation của tool.
@@ -193,6 +196,44 @@ resume các task chưa hoàn thành và không gọi lại task đã hoàn thàn
 `--fresh` nếu muốn tạo lại kế hoạch từ đầu. Kết quả cuối vẫn được render từ
 Observation của dataset, không cho planner tự tạo tên khóa, rating hoặc URL.
 
+### Giao diện Phase 4
+
+UI hiển thị trực tiếp Planning, Autonomous Steps, Memory, Evaluation và
+Grounded Roadmap của Level 4.
+
+Lần đầu cài và build frontend:
+
+```powershell
+cd ui\phase4
+npm install
+npm run build
+cd ..\..
+```
+
+Chạy ứng dụng:
+
+```powershell
+python src\phase4_ui_server.py --port 8000
+```
+
+Sau đó mở `http://127.0.0.1:8000`. Trong UI:
+
+- Bật **Resume Memory** để tiếp tục goal đã lưu.
+- Bật **Planner offline** để không gọi API.
+- Tắt **Planner offline** để dùng provider trong `.env`.
+- Nút **Xóa Memory goal này** chỉ xóa Memory của đúng goal đang xem.
+
+Khi phát triển frontend, có thể chạy Vite và API ở hai terminal:
+
+```powershell
+# Terminal 1
+python src\phase4_ui_server.py --port 8000
+
+# Terminal 2
+cd ui\phase4
+npm run dev
+```
+
 Khác biệt cốt lõi: Level 3 phản ứng và hoàn thành một request ngắn trong một
 vòng ReAct; Level 4 sở hữu một goal dài hạn, lập plan nhiều task, lưu trạng thái
 qua nhiều lần chạy và tự đánh giá/re-plan cho tới trạng thái hoàn thành hoặc
@@ -207,8 +248,11 @@ src/tools.py                  Catalog, ranking và tool registry
 src/prompts.py                Prompt, guardrail và giới hạn
 src/app.py                    Reactive Agent và CLI
 src/ai_levels/level4_autonomous_agent.py  Autonomous Agent và CLI
+src/phase4_ui_server.py       API và static server cho UI Phase 4
+ui/phase4/                    React/GSAP frontend
 tests/test_course_agent.py    Unit test
 tests/test_autonomous_agent.py Test Planning, Memory, Resume và Guardrail
+tests/test_phase4_ui.py       Test API payload, Memory và guardrail UI
 docs/trace_eval.md            Agentic Fit và trace đánh giá
 docs/hybrid_flowchart.mermaid Sơ đồ phân luồng
 ```
